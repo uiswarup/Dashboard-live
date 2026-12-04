@@ -1,0 +1,2326 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orven — Dashboard 2 · Fundraising Readiness</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+:root {
+  --bg-outer: #090b0a;
+  --bg-shell: #0d0f10;
+  --bg-sidebar: #101214;
+  --bg-card: #131517;
+  --bg-card-elevated: #181b1e;
+  --bg-hover: rgba(255, 255, 255, 0.045);
+
+  --border-subtle: rgba(255, 255, 255, 0.075);
+  --border-medium: rgba(255, 255, 255, 0.13);
+
+  --text-primary: #f4f6f8;
+  --text-secondary: #9ba3ab;
+  --text-muted: #676f77;
+
+  --accent-green: #2ee56b;
+  --accent-green-bright: #43f782;
+  --accent-amber: #e2b93b;
+  --accent-red: #e5484d;
+
+  --spotlight-color: rgba(46, 229, 107, 0.14);
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Optional Futuristic Light Theme (toggled via header Light/Dark button) */
+body.theme-light {
+  --bg-outer: #e9efec;
+  --bg-shell: #f6f8f7;
+  --bg-sidebar: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-elevated: #f1f5f3;
+  --bg-hover: rgba(15, 23, 20, 0.05);
+
+  --border-subtle: rgba(15, 23, 20, 0.09);
+  --border-medium: rgba(15, 23, 20, 0.16);
+
+  --text-primary: #0f1714;
+  --text-secondary: #4a5551;
+  --text-muted: #72807a;
+
+  --spotlight-color: rgba(25, 195, 92, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+  background-color: var(--bg-outer);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Futuristic Outer Ambient Canvas with Animated Light Beams */
+.orven-stage {
+  min-height: 100vh;
+  width: 100%;
+  background-color: #080a09;
+  background-image:
+    radial-gradient(ellipse 85% 42% at 50% 103%, rgba(30, 148, 71, 0.65) 0%, rgba(16, 84, 41, 0.34) 40%, transparent 72%),
+    radial-gradient(ellipse 40% 25% at 15% 100%, rgba(26, 128, 62, 0.35) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 25% at 88% 100%, rgba(36, 165, 82, 0.38) 0%, transparent 70%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 28px 28px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+body.theme-light .orven-stage {
+  background-color: #e6eeea;
+  background-image:
+    radial-gradient(ellipse 85% 42% at 50% 103%, rgba(46, 229, 107, 0.28) 0%, rgba(46, 229, 107, 0.08) 45%, transparent 72%),
+    radial-gradient(ellipse 45% 30% at 85% 0%, rgba(67, 247, 130, 0.14) 0%, transparent 68%);
+}
+
+/* Subtle Ambient Light Flare Orb */
+.ambient-light-orb {
+  position: fixed;
+  width: 460px;
+  height: 460px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(46, 229, 107, 0.14) 0%, rgba(46, 229, 107, 0.03) 45%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(28px);
+  transform: translate(-50%, -50%);
+  opacity: 0.75;
+  transition: opacity 0.3s ease;
+}
+
+.orven-stage.is-fullscreen {
+  padding: 0;
+  background-image: none;
+  background-color: var(--bg-shell);
+}
+
+.orven-stage-topbar {
+  width: 100%;
+  max-width: 1440px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px 12px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: #d6dce2;
+  font-weight: 500;
+  user-select: none;
+  position: relative;
+  z-index: 2;
+}
+
+body.theme-light .orven-stage-topbar {
+  color: #24332d;
+}
+
+.stage-switch-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+}
+
+body.theme-light .stage-switch-pills {
+  background: rgba(15, 23, 20, 0.04);
+}
+
+.stage-switch-pill {
+  display: inline-block;
+  color: #8f98a1;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  padding: 4px 10px;
+  border-radius: 99px;
+  transition: all 0.16s ease;
+}
+
+.stage-switch-pill:hover {
+  color: var(--text-primary);
+}
+
+.stage-switch-pill.active {
+  background: rgba(46, 229, 107, 0.18);
+  color: #43f782;
+  box-shadow: inset 0 0 0 1px rgba(46, 229, 107, 0.35);
+}
+
+body.theme-light .stage-switch-pill.active {
+  background: rgba(24, 178, 79, 0.14);
+  color: #0f8a3d;
+  box-shadow: inset 0 0 0 1px rgba(24, 178, 79, 0.35);
+}
+
+.orven-shell {
+  width: 100%;
+  max-width: 1440px;
+  min-height: calc(100vh - 82px);
+  background: var(--bg-shell);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 22px;
+  box-shadow:
+    0 30px 90px rgba(0, 0, 0, 0.85),
+    0 0 80px rgba(46, 229, 107, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  display: flex;
+  overflow: hidden;
+  position: relative;
+  z-index: 2;
+}
+
+body.theme-light .orven-shell {
+  border-color: rgba(15, 23, 20, 0.1);
+  box-shadow:
+    0 24px 60px rgba(15, 35, 25, 0.12),
+    0 0 60px rgba(46, 229, 107, 0.08);
+}
+
+.orven-stage.is-fullscreen .orven-shell {
+  max-width: none;
+  min-height: 100vh;
+  border-radius: 0;
+  border: none;
+}
+
+/* Mobile Top Bar (hidden on desktop) */
+.mobile-topbar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--bg-sidebar);
+  border-bottom: 1px solid var(--border-subtle);
+  position: sticky;
+  top: 0;
+  z-index: 35;
+}
+
+.sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 6, 7, 0.65);
+  backdrop-filter: blur(4px);
+  z-index: 44;
+}
+
+.sidebar-backdrop.is-open {
+  display: block;
+}
+
+/* Sidebar */
+.orven-sidebar {
+  width: 228px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, #111315 0%, #0e1012 100%);
+  border-right: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  padding: 18px 14px 14px;
+  transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1), padding 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  z-index: 20;
+}
+
+body.theme-light .orven-sidebar {
+  background: linear-gradient(180deg, #ffffff 0%, #f8faf9 100%);
+}
+
+.orven-sidebar.collapsed {
+  width: 74px;
+  padding: 18px 10px 14px;
+}
+
+.orven-sidebar.collapsed .hide-on-collapse {
+  display: none !important;
+}
+
+.orven-sidebar.collapsed .nav-item {
+  justify-content: center;
+  padding: 10px 0;
+}
+
+.orven-sidebar.collapsed .profile-card {
+  justify-content: center;
+  padding: 8px 0;
+}
+
+.sidebar-brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 4px 16px;
+}
+
+.brand-logo-wrap {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+}
+
+.brand-logo-wrap svg path {
+  stroke: var(--text-primary);
+}
+
+.brand-name {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.collapse-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-secondary);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.collapse-btn:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
+}
+
+/* Workspace Switcher */
+.workspace-switcher {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.workspace-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s ease;
+}
+
+body.theme-light .workspace-btn {
+  background: rgba(15, 23, 20, 0.025);
+}
+
+.workspace-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: #232629;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #f4f6f8;
+  font-size: 12px;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+body.theme-light .workspace-avatar {
+  background: #0f1714;
+  color: #ffffff;
+}
+
+.workspace-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.workspace-title {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.workspace-sub {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+/* Navigation */
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+}
+
+.nav-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 450;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  text-align: left;
+  position: relative;
+}
+
+.nav-item:hover {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+.nav-item.active {
+  color: #ffffff;
+  font-weight: 500;
+  background: linear-gradient(180deg, #212427 0%, #191c1e 100%);
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+body.theme-light .nav-item.active {
+  color: #0f1714;
+  background: linear-gradient(180deg, #eef5f1 0%, #e4eee8 100%);
+  border-color: rgba(24, 178, 79, 0.25);
+  box-shadow: 0 2px 8px rgba(15, 35, 25, 0.06);
+}
+
+.nav-chevron {
+  margin-left: auto;
+  color: #656d75;
+  display: inline-flex;
+}
+
+.sidebar-submenu {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: 16px;
+  margin-top: 2px;
+  margin-bottom: 4px;
+}
+
+.sidebar-subitem {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 11px;
+  border-radius: 9px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 450;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s ease;
+}
+
+.sidebar-subitem:hover {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+.sidebar-subitem.active {
+  color: #ffffff;
+  font-weight: 500;
+  background: linear-gradient(180deg, #24272a 0%, #1a1d20 100%);
+  border-color: rgba(255, 255, 255, 0.11);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+body.theme-light .sidebar-subitem.active {
+  color: #0f1714;
+  background: linear-gradient(180deg, #eef5f1 0%, #e4eee8 100%);
+  border-color: rgba(24, 178, 79, 0.25);
+}
+
+/* Metallic Shimmer AI Promo Card with Animated Light Sweep */
+.ask-orven-card {
+  position: relative;
+  border-radius: 14px;
+  padding: 18px 14px 14px;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.02) 48%, #0d0f11 88%),
+    #111315;
+  text-align: center;
+  margin-top: 16px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+}
+
+body.theme-light .ask-orven-card {
+  background:
+    radial-gradient(circle at 50% 18%, rgba(46, 229, 107, 0.16) 0%, rgba(255, 255, 255, 0.85) 65%),
+    #ffffff;
+  box-shadow: 0 8px 24px rgba(15, 35, 25, 0.08);
+  border: 1px solid rgba(15, 23, 20, 0.1);
+}
+
+.ask-orven-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(255, 255, 255, 0.12) 28%,
+    rgba(255, 255, 255, 0.05) 72%,
+    rgba(255, 255, 255, 0.85) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.sparkle-badge {
+  width: 30px;
+  height: 30px;
+  margin: 0 auto 12px;
+  border-radius: 8px;
+  background: linear-gradient(145deg, #4b5057 0%, #26292e 100%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  box-shadow:
+    0 0 18px rgba(255, 255, 255, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.ask-orven-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 5px;
+}
+
+.ask-orven-desc {
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  margin-bottom: 14px;
+}
+
+.metallic-btn {
+  background: linear-gradient(180deg, #ffffff 0%, #dde1e5 100%);
+  color: #101214;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.14s ease, box-shadow 0.16s ease, filter 0.16s ease;
+  box-shadow:
+    0 2px 14px rgba(255, 255, 255, 0.2),
+    inset 0 1px 0 #ffffff;
+}
+
+body.theme-light .metallic-btn {
+  background: linear-gradient(180deg, #17201c 0%, #0d1310 100%);
+  color: #ffffff;
+  border-color: #1e2a24;
+  box-shadow: 0 4px 14px rgba(15, 23, 20, 0.18);
+}
+
+/* Futuristic Light Sheen Across Metallic Buttons */
+.metallic-btn::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -120%;
+  width: 60%;
+  height: 200%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+  transform: rotate(22deg);
+  transition: left 0.55s ease;
+  pointer-events: none;
+}
+
+.metallic-btn:hover::after {
+  left: 140%;
+}
+
+.metallic-btn:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 4px 20px rgba(255, 255, 255, 0.28),
+    inset 0 1px 0 #ffffff;
+  filter: brightness(1.03);
+}
+
+.ask-orven-cta {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 9px;
+  font-size: 12px;
+}
+
+/* Profile Card */
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border-subtle);
+}
+
+body.theme-light .profile-card {
+  background: rgba(15, 23, 20, 0.025);
+}
+
+.profile-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: #e9ecef;
+  color: #111315;
+  font-size: 12px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+body.theme-light .profile-avatar {
+  background: #0f1714;
+  color: #ffffff;
+}
+
+/* Main Content Area */
+.orven-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 24px 22px;
+  background: radial-gradient(circle at 80% 0%, rgba(46, 229, 107, 0.03), transparent 45%);
+  overflow-y: auto;
+}
+
+.main-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.header-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.header-title {
+  font-size: 15.5px;
+  font-weight: 500;
+  color: var(--text-primary);
+  letter-spacing: -0.015em;
+}
+
+.header-sep {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.header-date {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.sync-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 6px;
+  transition: background 0.15s ease;
+}
+
+.sync-pill:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.sync-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-green);
+  box-shadow: 0 0 8px var(--accent-green);
+  animation: pulseDot 2.4s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(0.85); }
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--bg-card-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  position: relative;
+}
+
+.icon-btn:hover {
+  border-color: var(--border-medium);
+  color: var(--text-primary);
+}
+
+.export-btn {
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+}
+
+/* Interactive Spotlight Light Effect on Cards */
+.glass-card,
+.funding-stage-card {
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+}
+
+.glass-card {
+  background: linear-gradient(180deg, #141618 0%, #111315 100%);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 15px 16px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.theme-light .glass-card {
+  background: linear-gradient(180deg, #ffffff 0%, #f9fbfa 100%);
+  box-shadow: 0 4px 18px rgba(15, 35, 25, 0.045);
+}
+
+.glass-card::before,
+.funding-stage-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    280px circle at var(--mouse-x) var(--mouse-y),
+    var(--spotlight-color),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.glass-card:hover::before,
+.funding-stage-card:hover::before {
+  opacity: 1;
+}
+
+.glass-card > *,
+.funding-stage-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+.glass-card:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), 0 0 24px rgba(46, 229, 107, 0.05);
+}
+
+body.theme-light .glass-card:hover {
+  border-color: rgba(24, 178, 79, 0.28);
+  box-shadow: 0 10px 26px rgba(15, 35, 25, 0.08);
+}
+
+/* Signature Health Score Card with Emerald Glow */
+.health-card {
+  background:
+    radial-gradient(circle at 86% 110%, rgba(46, 229, 107, 0.29) 0%, rgba(26, 134, 65, 0.13) 42%, rgba(17, 19, 21, 0) 74%),
+    linear-gradient(180deg, #141618 0%, #101214 100%);
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+body.theme-light .health-card {
+  background:
+    radial-gradient(circle at 86% 110%, rgba(46, 229, 107, 0.24) 0%, rgba(46, 229, 107, 0.06) 50%, #ffffff 80%),
+    #ffffff;
+  border-color: rgba(24, 178, 79, 0.28);
+}
+
+.health-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 16%;
+  right: 4%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(67, 247, 130, 0.75) 75%, transparent 100%);
+  pointer-events: none;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: 1.48fr 1fr 1fr 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.kpi-card-secondary {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.kpi-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.kpi-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 450;
+}
+
+.info-trigger {
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+}
+
+.kpi-value-lg {
+  font-size: 31px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.kpi-value-md {
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+
+/* Trend Badges */
+.delta-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  flex-wrap: wrap;
+}
+
+.delta-icon-box {
+  width: 15px;
+  height: 15px;
+  border-radius: 4px;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.delta-icon-box.positive {
+  background: var(--accent-green);
+  color: #06180c;
+  box-shadow: 0 0 8px rgba(46, 229, 107, 0.35);
+}
+
+.delta-icon-box.negative {
+  background: var(--accent-red);
+  color: #1d0607;
+  box-shadow: 0 0 8px rgba(229, 72, 77, 0.3);
+}
+
+.delta-val.positive {
+  color: #1bbd54;
+  font-weight: 500;
+}
+
+body:not(.theme-light) .delta-val.positive {
+  color: var(--accent-green);
+}
+
+.delta-val.negative {
+  color: var(--accent-red);
+  font-weight: 500;
+}
+
+.delta-period {
+  color: var(--text-muted);
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 99px;
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.status-pill.good {
+  background: rgba(46, 229, 107, 0.13);
+  color: #20bd57;
+  border: 1px solid rgba(46, 229, 107, 0.35);
+}
+
+body:not(.theme-light) .status-pill.good {
+  color: #46f380;
+}
+
+.status-pill.normal {
+  background: rgba(226, 185, 59, 0.12);
+  color: #c59819;
+  border: 1px solid rgba(226, 185, 59, 0.32);
+}
+
+body:not(.theme-light) .status-pill.normal {
+  color: #e7c24c;
+}
+
+.status-pill.high {
+  background: rgba(229, 72, 77, 0.15);
+  color: #ee5c61;
+  border: 1px solid rgba(229, 72, 77, 0.28);
+}
+
+.status-pill.medium {
+  background: rgba(226, 185, 59, 0.14);
+  color: #c59819;
+  border: 1px solid rgba(226, 185, 59, 0.28);
+}
+
+body:not(.theme-light) .status-pill.medium {
+  color: #e0b83e;
+}
+
+/* Segmented LED Meter */
+.led-meter {
+  display: flex;
+  align-items: center;
+  gap: 2.5px;
+}
+
+.led-tick {
+  width: 3px;
+  height: 9px;
+  border-radius: 1.5px;
+  background: #24272b;
+}
+
+body.theme-light .led-tick {
+  background: #dde3e0;
+}
+
+.led-meter.compact .led-tick {
+  width: 2.5px;
+  height: 8px;
+}
+
+/* Middle Charts Row */
+.charts-grid {
+  display: grid;
+  grid-template-columns: 1.92fr 1fr;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+/* Hatched Bar Chart */
+.mrr-chart-wrap {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+.mrr-y-axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 136px;
+  padding-bottom: 22px;
+  font-size: 10px;
+  color: var(--text-muted);
+  text-align: left;
+  min-width: 32px;
+}
+
+.mrr-bars-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 8px;
+  align-items: end;
+}
+
+.mrr-bar-col {
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.mrr-bar-track {
+  width: 100%;
+  height: 114px;
+  display: flex;
+  align-items: flex-end;
+  position: relative;
+}
+
+.mrr-bar-hatched {
+  width: 100%;
+  border-radius: 9px 9px 4px 4px;
+  background-color: rgba(255, 255, 255, 0.02);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.18) 0px,
+    rgba(255, 255, 255, 0.18) 1.5px,
+    transparent 1.5px,
+    transparent 5.5px
+  );
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom-color: rgba(255, 255, 255, 0.04);
+  position: relative;
+  transition: border-color 0.2s ease, background-image 0.2s ease;
+}
+
+body.theme-light .mrr-bar-hatched {
+  background-color: rgba(15, 23, 20, 0.03);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(15, 23, 20, 0.14) 0px,
+    rgba(15, 23, 20, 0.14) 1.5px,
+    transparent 1.5px,
+    transparent 5.5px
+  );
+  border-color: rgba(15, 23, 20, 0.1);
+}
+
+.mrr-bar-col:hover .mrr-bar-hatched {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.28) 0px,
+    rgba(255, 255, 255, 0.28) 1.5px,
+    rgba(46, 229, 107, 0.06) 1.5px,
+    rgba(46, 229, 107, 0.06) 5.5px
+  );
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.mrr-bar-active {
+  width: 100%;
+  border-radius: 9px 9px 4px 4px;
+  background: linear-gradient(180deg, #43f782 0%, #24c65c 100%);
+  border: 1px solid rgba(114, 255, 161, 0.65);
+  box-shadow:
+    0 0 24px rgba(46, 229, 107, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  position: relative;
+}
+
+.bar-node-dot {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #141618;
+  border: 2px solid #d5dbe1;
+}
+
+body.theme-light .bar-node-dot {
+  background: #ffffff;
+  border-color: #36453e;
+}
+
+.mrr-bar-active .bar-node-dot {
+  background: #ffffff;
+  border-color: #ffffff;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
+}
+
+.bar-tooltip-pill {
+  position: absolute;
+  top: -32px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #232629;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 7px;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.mrr-month-label {
+  font-size: 10.5px;
+  font-weight: 400;
+  color: var(--text-muted);
+  transition: color 0.15s ease;
+}
+
+.mrr-bar-col.is-active .mrr-month-label {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* AI Signals Section */
+.signals-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.signals-table-card {
+  background: linear-gradient(180deg, #131517 0%, #101214 100%);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+body.theme-light .signals-table-card {
+  background: #ffffff;
+  box-shadow: 0 4px 18px rgba(15, 35, 25, 0.045);
+}
+
+.signals-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.signals-table th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 450;
+  color: var(--text-muted);
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  user-select: none;
+}
+
+.signals-table td {
+  padding: 11px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.045);
+  font-size: 12.5px;
+  vertical-align: middle;
+}
+
+body.theme-light .signals-table td {
+  border-bottom-color: rgba(15, 23, 20, 0.06);
+}
+
+.signals-table tbody tr {
+  transition: background 0.15s ease;
+}
+
+.signals-table tbody tr:hover {
+  background: var(--bg-hover);
+}
+
+.signals-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.signal-plus-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  display: inline-grid;
+  place-items: center;
+  font-size: 14px;
+  line-height: 1;
+}
+
+/* =========================================================
+   Dashboard 2 — Fundraising Readiness Styles
+   ========================================================= */
+.funding-stage-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.funding-stage-card {
+  position: relative;
+  border-radius: 14px;
+  padding: 15px 16px 14px;
+  border: 1px solid var(--border-subtle);
+  background: linear-gradient(180deg, #141618 0%, #101214 100%);
+  cursor: pointer;
+  text-align: left;
+  overflow: hidden;
+  transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.theme-light .funding-stage-card {
+  background: #ffffff;
+  box-shadow: 0 4px 18px rgba(15, 35, 25, 0.045);
+}
+
+.funding-stage-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--border-medium);
+}
+
+.funding-stage-card.tone-green {
+  background:
+    radial-gradient(circle at 86% 112%, rgba(46, 229, 107, 0.24) 0%, rgba(17, 19, 21, 0) 68%),
+    linear-gradient(180deg, #141618 0%, #101214 100%);
+}
+
+.funding-stage-card.tone-amber {
+  background:
+    radial-gradient(circle at 86% 112%, rgba(232, 210, 56, 0.26) 0%, rgba(17, 19, 21, 0) 68%),
+    linear-gradient(180deg, #151719 0%, #101214 100%);
+}
+
+.funding-stage-card.tone-red {
+  background:
+    radial-gradient(circle at 86% 112%, rgba(229, 72, 77, 0.24) 0%, rgba(17, 19, 21, 0) 68%),
+    linear-gradient(180deg, #151618 0%, #101214 100%);
+}
+
+body.theme-light .funding-stage-card.tone-green {
+  background: radial-gradient(circle at 86% 112%, rgba(46, 229, 107, 0.2) 0%, #ffffff 70%);
+}
+
+body.theme-light .funding-stage-card.tone-amber {
+  background: radial-gradient(circle at 86% 112%, rgba(232, 210, 56, 0.22) 0%, #ffffff 70%);
+}
+
+body.theme-light .funding-stage-card.tone-red {
+  background: radial-gradient(circle at 86% 112%, rgba(229, 72, 77, 0.16) 0%, #ffffff 70%);
+}
+
+.funding-stage-card.is-selected.tone-amber {
+  border-color: rgba(236, 218, 68, 0.85);
+  box-shadow: 0 0 24px rgba(236, 218, 68, 0.14);
+}
+
+.funding-stage-card.is-selected.tone-green {
+  border-color: rgba(46, 229, 107, 0.8);
+  box-shadow: 0 0 24px rgba(46, 229, 107, 0.16);
+}
+
+.funding-stage-card.is-selected.tone-red {
+  border-color: rgba(229, 72, 77, 0.78);
+  box-shadow: 0 0 24px rgba(229, 72, 77, 0.16);
+}
+
+.stage-range-pill {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid var(--border-subtle);
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+body.theme-light .stage-range-pill {
+  background: rgba(15, 23, 20, 0.04);
+}
+
+.stage-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.stage-circle-icon {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #f0f3f6;
+  color: #111315;
+  display: grid;
+  place-items: center;
+}
+
+body.theme-light .stage-circle-icon {
+  background: #0f1714;
+  color: #ffffff;
+}
+
+.readiness-grid {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.criteria-row {
+  display: grid;
+  grid-template-columns: 1.5fr 86px 100px auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10.5px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.045);
+  transition: background 0.15s ease;
+}
+
+body.theme-light .criteria-row {
+  border-bottom-color: rgba(15, 23, 20, 0.06);
+}
+
+.criteria-row:hover {
+  background: var(--bg-hover);
+}
+
+.criteria-row:last-child {
+  border-bottom: none;
+}
+
+.pitch-fix-group {
+  background: linear-gradient(180deg, #131517 0%, #101214 100%);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+body.theme-light .pitch-fix-group {
+  background: #ffffff;
+  box-shadow: 0 4px 18px rgba(15, 35, 25, 0.045);
+}
+
+.pitch-fix-group-header {
+  font-size: 11px;
+  color: var(--text-muted);
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.pitch-fix-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 11px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.045);
+  transition: background 0.15s ease;
+}
+
+body.theme-light .pitch-fix-row {
+  border-bottom-color: rgba(15, 23, 20, 0.06);
+}
+
+.pitch-fix-row:hover {
+  background: var(--bg-hover);
+}
+
+.pitch-fix-row:last-child {
+  border-bottom: none;
+}
+
+.create-task-btn {
+  background: #1c1f23;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #e4e8ec;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+body.theme-light .create-task-btn {
+  background: #f1f5f3;
+  border-color: rgba(15, 23, 20, 0.12);
+  color: #0f1714;
+}
+
+.create-task-btn:hover {
+  background: #25292e;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+body.theme-light .create-task-btn:hover {
+  background: #e3ebe7;
+}
+
+.create-task-btn.is-added {
+  background: rgba(46, 229, 107, 0.13);
+  border-color: rgba(46, 229, 107, 0.35);
+  color: #20bd57;
+}
+
+/* Modal Backdrop */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 7, 8, 0.72);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 60;
+  padding: 16px;
+}
+
+.modal-backdrop.is-open {
+  display: flex;
+}
+
+.modal-panel {
+  width: 100%;
+  max-width: 540px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-medium);
+  border-radius: 18px;
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.8),
+    0 0 50px rgba(46, 229, 107, 0.1);
+  overflow: hidden;
+}
+
+/* =========================================================
+   Mobile & Tablet Responsiveness
+   ========================================================= */
+@media (max-width: 1200px) {
+  .kpi-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .health-card {
+    grid-column: span 3;
+  }
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+  .funding-stage-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .readiness-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .orven-stage {
+    padding: 0;
+  }
+  .orven-stage-topbar {
+    display: none;
+  }
+  .orven-shell {
+    border-radius: 0;
+    border: none;
+    min-height: 100vh;
+    flex-direction: column;
+  }
+  .mobile-topbar {
+    display: flex;
+  }
+  .orven-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 260px !important;
+    transform: translateX(-105%);
+    z-index: 50;
+    overflow-y: auto;
+    box-shadow: 16px 0 50px rgba(0, 0, 0, 0.75);
+  }
+  .orven-sidebar.mobile-open {
+    transform: translateX(0);
+  }
+  .orven-main {
+    padding: 16px;
+  }
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .health-card {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .orven-main {
+    padding: 14px 12px 24px;
+  }
+  .main-header {
+    margin-bottom: 14px;
+  }
+  .header-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  .mrr-chart-wrap {
+    gap: 6px;
+  }
+  .mrr-bars-grid {
+    gap: 4px;
+  }
+  .mrr-month-label {
+    font-size: 9px;
+  }
+  .mrr-y-axis {
+    min-width: 26px;
+    font-size: 9px;
+  }
+  /* Mobile-friendly stacked AI Signals cards instead of overflowing table */
+  .signals-table thead {
+    display: none;
+  }
+  .signals-table,
+  .signals-table tbody,
+  .signals-table tr,
+  .signals-table td {
+    display: block;
+    width: 100%;
+  }
+  .signals-table tr {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border-subtle);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px 10px;
+    align-items: center;
+  }
+  .signals-table tr:last-child {
+    border-bottom: none;
+  }
+  .signals-table td {
+    padding: 0;
+    border: none;
+  }
+  .signals-table td:nth-child(1) {
+    grid-column: 1 / 2;
+  }
+  .signals-table td:nth-child(6) {
+    grid-column: 2 / 3;
+    grid-row: 1 / 2;
+  }
+  .signals-table td:nth-child(2),
+  .signals-table td:nth-child(3),
+  .signals-table td:nth-child(4) {
+    display: inline-flex;
+    width: auto;
+    margin-right: 8px;
+  }
+  .signals-table td:nth-child(5) {
+    grid-column: 1 / -1;
+    margin-top: 4px;
+  }
+
+  /* Dashboard 2 mobile stacking */
+  .funding-stage-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .funding-stage-card {
+    padding: 12px;
+  }
+  .criteria-row {
+    grid-template-columns: 1fr auto auto;
+    gap: 6px 10px;
+    padding: 10px 12px;
+  }
+  .criteria-row > div:last-child {
+    grid-column: 1 / -1;
+    justify-content: flex-start !important;
+    margin-top: 2px;
+  }
+  .pitch-fix-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px;
+  }
+  .pitch-fix-row > div:first-child span:last-child {
+    white-space: normal !important;
+  }
+}
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  </head>
+  <body>
+    <div class="ambient-light-orb" id="ambientOrb"></div>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <div class="orven-stage" id="stage">
+      <!-- Top Frame Bar -->
+      <div class="orven-stage-topbar">
+        <span>/FUNDRAISING READINESS</span>
+
+        <div class="stage-switch-pills">
+          <a href="./dashboard-1-one.html" class="stage-switch-pill">Dashboard 1 · Health</a>
+          <a href="./dashboard-1-two.html" class="stage-switch-pill active">Dashboard 2 · Fundraising</a>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 12px">
+          <button
+            type="button"
+            id="fullscreenBtn"
+            style="background:transparent;border:none;color:inherit;opacity:0.75;display:inline-flex;align-items:center;gap:5px;font-size:10.5px;cursor:pointer;"
+          >
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            Fullscreen
+          </button>
+          <span>10</span>
+        </div>
+      </div>
+
+      <!-- Main App Shell -->
+      <div class="orven-shell">
+        <!-- Mobile Top Bar -->
+        <div class="mobile-topbar">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <button type="button" class="icon-btn" id="mobileMenuBtn" aria-label="Open menu" style="width:32px;height:32px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+            </button>
+            <span style="font-weight:600;font-size:14px;">Orven</span>
+          </div>
+          <div class="stage-switch-pills">
+            <a href="./dashboard-1-one.html" class="stage-switch-pill">D1 · Health</a>
+            <a href="./dashboard-1-two.html" class="stage-switch-pill active">D2 · Fundraise</a>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="orven-sidebar" id="sidebar">
+          <div class="sidebar-brand-row">
+            <a href="./dashboard-1-one.html" class="brand-logo-wrap">
+              <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+                <path d="M9.5 6.5L14.5 9.4V15.2L9.5 18.1L4.5 15.2V9.4L9.5 6.5Z" stroke="#FFFFFF" stroke-width="2.1" stroke-linejoin="round" />
+                <path d="M18.5 9.9L23.5 12.8V18.6L18.5 21.5L13.5 18.6V12.8L18.5 9.9Z" stroke="#FFFFFF" stroke-width="2.1" stroke-linejoin="round" />
+              </svg>
+              <span class="brand-name hide-on-collapse">Orven</span>
+            </a>
+
+            <button type="button" class="collapse-btn" id="collapseBtn" title="Toggle sidebar">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m16 15-3-3 3-3"/></svg>
+            </button>
+          </div>
+
+          <!-- Workspace Switcher -->
+          <div class="workspace-switcher">
+            <div class="workspace-btn">
+              <span class="workspace-avatar">N</span>
+              <div class="workspace-meta hide-on-collapse">
+                <div class="workspace-title">NexusCorp</div>
+                <div class="workspace-sub">Founder view</div>
+              </div>
+              <svg class="hide-on-collapse" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6b727a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
+            </div>
+          </div>
+
+          <!-- Nav Links -->
+          <nav class="sidebar-nav">
+            <a href="./dashboard-1-one.html" class="nav-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+              <span class="hide-on-collapse">Dashboard</span>
+            </a>
+            <button type="button" class="nav-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="6" height="6" x="3" y="5" rx="1"/><path d="m3 17 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>
+              <span class="hide-on-collapse">Tasks</span>
+            </button>
+            <button type="button" class="nav-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+              <span class="hide-on-collapse">Weekly digest</span>
+            </button>
+            <button type="button" class="nav-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+              <span class="hide-on-collapse">Signals</span>
+            </button>
+            <button type="button" class="nav-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/></svg>
+              <span class="hide-on-collapse">Reports</span>
+              <span class="nav-chevron hide-on-collapse"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></span>
+            </button>
+            <button type="button" class="nav-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg>
+              <span class="hide-on-collapse">Product metrics</span>
+              <span class="nav-chevron hide-on-collapse"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></span>
+            </button>
+            <div>
+              <button type="button" class="nav-item" style="color:var(--text-primary);">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
+                <span class="hide-on-collapse">Growth planning</span>
+                <span class="nav-chevron hide-on-collapse" style="color:var(--text-secondary);"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></span>
+              </button>
+              <div class="sidebar-submenu hide-on-collapse">
+                <button type="button" class="sidebar-subitem">
+                  <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" x2="9" y1="3" y2="18"/><line x1="15" x2="15" y1="6" y2="21"/></svg>
+                  <span>Roadmap</span>
+                </button>
+                <button type="button" class="sidebar-subitem">
+                  <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                  <span>Scenarios</span>
+                </button>
+                <a href="./dashboard-1-two.html" class="sidebar-subitem active">
+                  <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"/><path d="M2 9v1c0 1.1.9 2 2 2h1"/></svg>
+                  <span>Fundraising</span>
+                </a>
+              </div>
+            </div>
+          </nav>
+
+          <!-- Ask Orven Promo Card -->
+          <div class="ask-orven-card hide-on-collapse">
+            <div class="sparkle-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+            </div>
+            <div class="ask-orven-title">Real-time answers</div>
+            <div class="ask-orven-desc">Understand what's happening — and what to do next</div>
+            <button type="button" class="metallic-btn ask-orven-cta" id="openAskModal">Ask Orven</button>
+          </div>
+
+          <!-- Profile Card -->
+          <div class="profile-card">
+            <span class="profile-avatar">A</span>
+            <div class="workspace-meta hide-on-collapse">
+              <div class="workspace-title">Alex Doe</div>
+              <div class="workspace-sub">Founder &amp; CEO</div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="orven-main">
+          <!-- Top Header -->
+          <header class="main-header gsap-header">
+            <div class="header-title-row">
+              <h1 class="header-title">Fundraising readiness</h1>
+              <span class="header-sep">·</span>
+              <span class="header-date">Thu, 26 Feb 2026</span>
+              <button type="button" class="sync-pill" id="syncBtn">
+                <span class="sync-dot"></span>
+                <span id="syncText">synced 3 min ago</span>
+              </button>
+            </div>
+
+            <div class="header-actions">
+              <button type="button" class="icon-btn" id="themeToggleBtn" title="Toggle Dark / Light Effect">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+              </button>
+              <button type="button" class="icon-btn" title="Security verified">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+              </button>
+              <button type="button" class="icon-btn" title="Notifications">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                <span style="position:absolute;top:7px;right:8px;width:6px;height:6px;border-radius:50%;background:#2ee56b;box-shadow:0 0 6px #2ee56b;"></span>
+              </button>
+              <button type="button" class="metallic-btn export-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                <span>Export</span>
+              </button>
+            </div>
+          </header>
+
+          <!-- Row 1: 4 Stage Cards -->
+          <section class="funding-stage-grid" id="stageGrid"></section>
+
+          <!-- Row 2: Donut + Criteria Table -->
+          <section class="readiness-grid">
+            <div class="glass-card gsap-donut-card" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px;text-align:center;">
+              <div style="position:relative;width:132px;height:132px;margin-bottom:18px;">
+                <svg width="132" height="132" viewBox="0 0 132 132" style="transform:rotate(-90deg);">
+                  <circle cx="66" cy="66" r="52" fill="none" stroke="#26292d" stroke-width="11"></circle>
+                  <circle
+                    id="donutArc"
+                    cx="66"
+                    cy="66"
+                    r="52"
+                    fill="none"
+                    stroke="#eeff18"
+                    stroke-width="11"
+                    stroke-linecap="round"
+                    stroke-dasharray="326.73"
+                    stroke-dashoffset="326.73"
+                  ></circle>
+                </svg>
+                <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+                  <span class="tabular-nums" id="donutPct" style="font-size:25px;font-weight:600;line-height:1.1;">61%</span>
+                  <span id="donutLabel" style="font-size:10.5px;color:var(--text-muted);margin-top:3px;">Series A ready</span>
+                </div>
+              </div>
+              <div id="criteriaMetText" style="font-size:12px;color:var(--text-muted);margin-bottom:5px;">5 of 8 criteria met</div>
+              <div id="estReadyText" style="font-size:12.5px;font-weight:500;">Est. ready: May 2026</div>
+            </div>
+
+            <div class="glass-card" id="criteriaList" style="padding:0;overflow:hidden;display:flex;flex-direction:column;justify-content:center;"></div>
+          </section>
+
+          <!-- Row 3: What to fix before the pitch -->
+          <section>
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+              <h2 style="font-size:15px;font-weight:500;letter-spacing:-0.015em;">What to fix before the pitch</h2>
+              <span style="font-size:11.5px;color:var(--text-muted);">· Orven-generated · Sorted by time to fix</span>
+            </div>
+            <div id="pitchFixContainer"></div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Ask Orven AI Modal -->
+    <div class="modal-backdrop" id="askModal">
+      <div class="modal-panel" id="askModalPanel">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:15px 18px;border-bottom:1px solid var(--border-subtle);background:radial-gradient(circle at 20% 0%,rgba(46,229,107,0.12),transparent 55%);">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="sparkle-badge" style="margin:0;width:28px;height:28px;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+            </div>
+            <div>
+              <div style="font-size:13.5px;font-weight:600;">Ask Orven AI</div>
+              <div style="font-size:11px;color:var(--text-muted);">Fundraising Readiness Copilot · NexusCorp</div>
+            </div>
+          </div>
+          <button type="button" class="icon-btn" id="closeAskModal" style="width:30px;height:30px;">✕</button>
+        </div>
+        <div id="askModalBody" style="padding:18px;font-size:12.5px;line-height:1.55;color:var(--text-secondary);">
+          NexusCorp is <strong style="color:var(--text-primary);">61% Series A ready</strong> (Est. May 2026). Freezing $8k/mo paid search compresses burn multiple from 1.9x to 1.5x in ~7 days while closing the $1.5M round extends runway to 18.0 months.
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const STAGES = [
+        {
+          id: 'seed',
+          name: 'Seed',
+          range: '$500K-$2M',
+          readiness: 82,
+          tone: 'green',
+          dotColor: '#2ee56b',
+          ringColor: '#2ee56b',
+          icon: 'chevron',
+          criteriaMet: '7 of 8 criteria met',
+          estReady: 'Est. ready: Mar 2026',
+          criteria: [
+            { name: 'MoM growth rate', val: '12.5%', target: 'Target > 8%', status: 'pass', meter: 92 },
+            { name: 'NRR', val: '105%', target: 'Target > 95%', status: 'pass', meter: 88 },
+            { name: 'Gross margin', val: '78%', target: 'Target > 65%', status: 'pass', meter: 94 },
+            { name: 'ARR', val: '$540K', target: 'Target > $250K', status: 'pass', meter: 96 },
+            { name: 'Logo churn', val: '5.2%', target: 'Target < 6%', status: 'pass', meter: 84 },
+            { name: 'LTV / CAC', val: '2.6x', target: 'Target > 2.5x', status: 'pass', meter: 80 },
+            { name: 'Burn multiple', val: '1.9x', target: 'Target < 2.0x', status: 'pass', meter: 78 },
+            { name: 'Runway', val: '8.2 mo', target: 'Target > 9 mo', status: 'warn', meter: 62 }
+          ],
+          failing: [],
+          warning: [
+            { id: 's-w1', title: 'Extend runway buffer above 9 months before Seed close', transition: '8.2 mo → 10.5 mo', meta: 'Gap: -0.8 mo · 14 days' }
+          ]
+        },
+        {
+          id: 'series-a',
+          name: 'Series A',
+          range: '$3M-$10M',
+          readiness: 61,
+          tone: 'amber',
+          dotColor: '#ece041',
+          ringColor: '#eeff18',
+          icon: 'chevron',
+          criteriaMet: '5 of 8 criteria met',
+          estReady: 'Est. ready: May 2026',
+          criteria: [
+            { name: 'MoM growth rate', val: '12.5%', target: 'Target > 10%', status: 'pass', meter: 90 },
+            { name: 'NRR', val: '105%', target: 'Target > 100%', status: 'pass', meter: 88 },
+            { name: 'Gross margin', val: '78%', target: 'Target > 70%', status: 'pass', meter: 92 },
+            { name: 'ARR', val: '$540K', target: 'Target > $500K', status: 'pass', meter: 88 },
+            { name: 'Logo churn', val: '5.2%', target: 'Target < 5%', status: 'warn', meter: 74 },
+            { name: 'LTV / CAC', val: '2.6x', target: 'Target > 3x', status: 'warn', meter: 70 },
+            { name: 'Burn multiple', val: '1.9x', target: 'Target < 1.5x%', status: 'fail', meter: 42 },
+            { name: 'Runway', val: '8.2 mo', target: 'Target > 12 mo', status: 'fail', meter: 38 }
+          ],
+          failing: [
+            { id: 'fa-1', title: 'Fix burn multiple - freeze paid search (-$8k/mo)', transition: '1.9x → 1.5x', meta: 'Gap: -0.4x · ~7 days' },
+            { id: 'fa-2', title: 'Fix runway - raise Series A ($1.5M target)', transition: '8.2 mo → 18 mo', meta: 'Gap: -9.8 mo · 4-7 month' }
+          ],
+          warning: [
+            { id: 'wa-1', title: 'Improve LTV/CAC - stop SMB, Enterprise outbound', transition: '2.6x → 3x+', meta: 'Gap: -0.4x · 30-60 days' },
+            { id: 'wa-2', title: 'Reduce Logo churn - rescue at-risk accounts, fix onboarding', transition: '4.2% → <3%', meta: 'Gap: +1.2pp · 45-90 days' }
+          ]
+        },
+        {
+          id: 'series-b',
+          name: 'Series B',
+          range: '$15M-$50M',
+          readiness: 24,
+          tone: 'red',
+          dotColor: '#e5484d',
+          ringColor: '#e5484d',
+          icon: 'plus',
+          criteriaMet: '2 of 8 criteria met',
+          estReady: 'Est. ready: Q2 2027',
+          criteria: [
+            { name: 'MoM growth rate', val: '12.5%', target: 'Target > 12%', status: 'pass', meter: 82 },
+            { name: 'NRR', val: '105%', target: 'Target > 115%', status: 'warn', meter: 66 },
+            { name: 'Gross margin', val: '78%', target: 'Target > 75%', status: 'pass', meter: 88 },
+            { name: 'ARR', val: '$540K', target: 'Target > $4.0M', status: 'fail', meter: 20 },
+            { name: 'Logo churn', val: '5.2%', target: 'Target < 2.5%', status: 'fail', meter: 32 },
+            { name: 'LTV / CAC', val: '2.6x', target: 'Target > 4x', status: 'fail', meter: 44 },
+            { name: 'Burn multiple', val: '1.9x', target: 'Target < 1.2x', status: 'fail', meter: 36 },
+            { name: 'Runway', val: '8.2 mo', target: 'Target > 18 mo', status: 'fail', meter: 28 }
+          ],
+          failing: [
+            { id: 'fb-1', title: 'Scale ARR base toward $4.0M+ institutional threshold', transition: '$540K → $4.0M', meta: 'Gap: -$3.46M · 12-15 month' },
+            { id: 'fb-2', title: 'Compress burn multiple below 1.2x via reserved infra', transition: '1.9x → 1.2x', meta: 'Gap: -0.7x · 60-90 days' }
+          ],
+          warning: [
+            { id: 'wb-1', title: 'Lift NRR above 115% with enterprise expansion tiers', transition: '105% → 115%+', meta: 'Gap: -10pp · 90 days' }
+          ]
+        },
+        {
+          id: 'series-c',
+          name: 'Series C',
+          range: '$50M+',
+          readiness: 8,
+          tone: 'red',
+          dotColor: '#e5484d',
+          ringColor: '#e5484d',
+          icon: 'plus',
+          criteriaMet: '1 of 8 criteria met',
+          estReady: 'Est. ready: 2028+',
+          criteria: [
+            { name: 'MoM growth rate', val: '12.5%', target: 'Target > 10%', status: 'pass', meter: 80 },
+            { name: 'NRR', val: '105%', target: 'Target > 125%', status: 'fail', meter: 42 },
+            { name: 'Gross margin', val: '78%', target: 'Target > 80%', status: 'warn', meter: 74 },
+            { name: 'ARR', val: '$540K', target: 'Target > $15M', status: 'fail', meter: 12 },
+            { name: 'Logo churn', val: '5.2%', target: 'Target < 1.5%', status: 'fail', meter: 22 },
+            { name: 'LTV / CAC', val: '2.6x', target: 'Target > 5x', status: 'fail', meter: 30 },
+            { name: 'Burn multiple', val: '1.9x', target: 'Target < 1.0x', status: 'fail', meter: 28 },
+            { name: 'Runway', val: '8.2 mo', target: 'Target > 24 mo', status: 'fail', meter: 20 }
+          ],
+          failing: [
+            { id: 'fc-1', title: 'Complete Series A & B milestones prior to late-stage prep', transition: '$540K → $15M ARR', meta: 'Gap: -$14.46M · 24+ month' }
+          ],
+          warning: [
+            { id: 'wc-1', title: 'Expand gross margin from 78% to 80%+ via inference batching', transition: '78% → 80%+', meta: 'Gap: -2pp · 45 days' }
+          ]
+        }
+      ];
+
+      let activeStageId = 'series-a';
+      const createdTasks = {};
+
+      function badgeIconHTML(status) {
+        if (status === 'pass') {
+          return `<span style="width:17px;height:17px;border-radius:50%;background:rgba(46,229,107,0.14);border:1px solid rgba(46,229,107,0.4);color:#2ee56b;display:inline-grid;place-items:center;flex-shrink:0;font-size:10px;font-weight:700;">✓</span>`;
+        }
+        if (status === 'warn') {
+          return `<span style="width:17px;height:17px;border-radius:5px;background:rgba(228,207,54,0.14);border:1px solid rgba(228,207,54,0.36);color:#d7bd1d;display:inline-grid;place-items:center;flex-shrink:0;font-size:10px;font-weight:700;">▲</span>`;
+        }
+        return `<span style="width:17px;height:17px;border-radius:50%;background:rgba(229,72,77,0.16);border:1px solid rgba(229,72,77,0.42);color:#eb565b;display:inline-grid;place-items:center;flex-shrink:0;font-size:10px;font-weight:700;">!</span>`;
+      }
+
+      function renderMeters() {
+        document.querySelectorAll('.led-meter').forEach((el) => {
+          const val = Number(el.dataset.meter || 50);
+          const segments = Number(el.dataset.segments || 22);
+          const tone = el.dataset.tone || 'green';
+          const activeCount = Math.round((val / 100) * segments);
+          const color = tone === 'green' ? '#2ee56b' : tone === 'amber' ? '#e4cf36' : '#e5484d';
+          el.innerHTML = '';
+          for (let i = 0; i < segments; i++) {
+            const span = document.createElement('span');
+            span.className = 'led-tick';
+            if (i < activeCount) {
+              span.style.backgroundColor = color;
+              if (i >= activeCount - 4) span.style.boxShadow = `0 0 6px ${color}88`;
+            }
+            el.appendChild(span);
+          }
+        });
+      }
+
+      function attachSpotlightHandlers() {
+        document.querySelectorAll('.glass-card, .funding-stage-card').forEach((card) => {
+          card.addEventListener('pointermove', (e) => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+            card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+          });
+        });
+      }
+
+      function renderStageCards() {
+        const grid = document.getElementById('stageGrid');
+        grid.innerHTML = STAGES.map((st) => `
+          <button type="button" data-stage="${st.id}" class="funding-stage-card gsap-stage-card tone-${st.tone} ${st.id === activeStageId ? 'is-selected' : ''}">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;gap:6px;">
+              <span style="font-size:12.5px;font-weight:500;color:var(--text-secondary);">${st.name}</span>
+              <span class="stage-range-pill tabular-nums">${st.range}</span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div style="display:flex;align-items:center;gap:9px;">
+                <span class="stage-dot" style="background:${st.dotColor};box-shadow:0 0 8px ${st.dotColor};"></span>
+                <span class="tabular-nums stage-pct" data-target="${st.readiness}" style="font-size:28px;font-weight:500;letter-spacing:-0.03em;color:var(--text-primary);">${st.readiness}%</span>
+              </div>
+              <span class="stage-circle-icon">${st.icon === 'plus' ? '+' : '⌄'}</span>
+            </div>
+          </button>
+        `).join('');
+
+        grid.querySelectorAll('.funding-stage-card').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeStageId = btn.dataset.stage;
+            renderStageCards();
+            renderStageDetails(true);
+            attachSpotlightHandlers();
+          });
+        });
+      }
+
+      function renderStageDetails(animate = false) {
+        const stage = STAGES.find((s) => s.id === activeStageId) || STAGES[1];
+        const circumference = 326.73;
+        const offset = circumference - (stage.readiness / 100) * circumference;
+
+        const arc = document.getElementById('donutArc');
+        arc.setAttribute('stroke', stage.ringColor);
+        arc.style.filter = `drop-shadow(0 0 8px ${stage.ringColor}66)`;
+
+        document.getElementById('donutLabel').textContent = `${stage.name} ready`;
+        document.getElementById('criteriaMetText').textContent = stage.criteriaMet;
+        document.getElementById('estReadyText').textContent = stage.estReady;
+
+        const list = document.getElementById('criteriaList');
+        list.innerHTML = stage.criteria.map((row) => {
+          const valColor = row.status === 'pass' ? '#20bd57' : row.status === 'warn' ? '#d4b217' : '#eb565b';
+          const meterTone = row.status === 'pass' ? 'green' : row.status === 'warn' ? 'amber' : 'red';
+          return `
+            <div class="criteria-row gsap-criteria-row">
+              <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                ${badgeIconHTML(row.status)}
+                <span style="font-size:12.5px;color:var(--text-primary);font-weight:450;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${row.name}</span>
+              </div>
+              <span class="tabular-nums" style="font-size:12.5px;font-weight:500;color:${valColor};text-align:right;">${row.val}</span>
+              <span class="tabular-nums" style="font-size:11.5px;color:var(--text-muted);">${row.target}</span>
+              <div style="display:flex;justify-content:flex-end;">
+                <div class="led-meter compact" data-meter="${row.meter}" data-segments="22" data-tone="${meterTone}"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const fixContainer = document.getElementById('pitchFixContainer');
+        const renderGroup = (title, items, tone) => {
+          if (!items.length) return '';
+          const color = tone === 'fail' ? '#eb565b' : '#d4b217';
+          return `
+            <div class="pitch-fix-group gsap-fix-group">
+              <div class="pitch-fix-group-header">${title}</div>
+              ${items.map((item) => `
+                <div class="pitch-fix-row">
+                  <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">
+                    ${badgeIconHTML(tone === 'fail' ? 'fail' : 'warn')}
+                    <span style="font-size:12.5px;font-weight:500;color:var(--text-primary);">${item.title}</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                    <div class="tabular-nums" style="font-size:11.5px;display:flex;align-items:center;gap:6px;">
+                      <span style="color:${color};font-weight:500;">${item.transition}</span>
+                      <span style="color:var(--text-muted);">· ${item.meta}</span>
+                    </div>
+                    <button type="button" class="create-task-btn ${createdTasks[item.id] ? 'is-added' : ''}" data-task-id="${item.id}">
+                      ${createdTasks[item.id] ? '✓ Added' : 'Create task'}
+                    </button>
+                    <button type="button" class="metallic-btn" data-ai-title="${item.title}" style="width:28px;height:28px;border-radius:7px;display:inline-grid;place-items:center;">✦</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        };
+
+        fixContainer.innerHTML =
+          renderGroup('Failing criteria - Actions required', stage.failing, 'fail') +
+          renderGroup('Warning criteria - Improve before pitch', stage.warning, 'warn');
+
+        fixContainer.querySelectorAll('.create-task-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            createdTasks[btn.dataset.taskId] = true;
+            btn.classList.add('is-added');
+            btn.textContent = '✓ Added';
+            if (window.gsap) {
+              gsap.fromTo(btn, { scale: 0.92 }, { scale: 1, duration: 0.25, ease: 'back.out(2)' });
+            }
+          });
+        });
+
+        fixContainer.querySelectorAll('[data-ai-title]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            openModal(`Recommended execution plan for "${btn.dataset.aiTitle}": prioritize immediate spend freeze and executive outreach to boost ${stage.name} readiness.`);
+          });
+        });
+
+        renderMeters();
+
+        if (window.gsap) {
+          gsap.fromTo(
+            arc,
+            { strokeDashoffset: circumference },
+            { strokeDashoffset: offset, duration: animate ? 0.85 : 1.1, ease: 'power3.out' }
+          );
+          const counter = { val: 0 };
+          const pctEl = document.getElementById('donutPct');
+          gsap.to(counter, {
+            val: stage.readiness,
+            duration: animate ? 0.7 : 1.0,
+            ease: 'power2.out',
+            onUpdate: () => {
+              pctEl.textContent = Math.round(counter.val) + '%';
+            },
+          });
+          if (animate) {
+            gsap.from('.gsap-criteria-row', { x: 10, opacity: 0, duration: 0.32, stagger: 0.03, clearProps: 'transform,opacity' });
+            gsap.from('.gsap-fix-group', { y: 12, opacity: 0, duration: 0.38, stagger: 0.08, clearProps: 'transform,opacity' });
+          }
+        } else {
+          arc.setAttribute('stroke-dashoffset', offset);
+          document.getElementById('donutPct').textContent = stage.readiness + '%';
+        }
+      }
+
+      function initLightEffects() {
+        const orb = document.getElementById('ambientOrb');
+        if (orb && window.gsap) {
+          window.addEventListener('pointermove', (e) => {
+            gsap.to(orb, {
+              x: e.clientX,
+              y: e.clientY,
+              duration: 0.75,
+              ease: 'power2.out',
+            });
+          });
+        }
+        attachSpotlightHandlers();
+      }
+
+      function applySavedTheme() {
+        if (localStorage.getItem('orven-theme') === 'light') {
+          document.body.classList.add('theme-light');
+        }
+      }
+
+      function openModal(customText) {
+        if (customText) {
+          document.getElementById('askModalBody').textContent = customText;
+        }
+        const modal = document.getElementById('askModal');
+        const panel = document.getElementById('askModalPanel');
+        modal.classList.add('is-open');
+        if (window.gsap) {
+          gsap.fromTo(panel, { y: 16, scale: 0.96, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.28, ease: 'power3.out' });
+        }
+      }
+
+      function closeModal() {
+        document.getElementById('askModal').classList.remove('is-open');
+      }
+
+      function toggleMobileDrawer(forceClose = false) {
+        const sb = document.getElementById('sidebar');
+        const bd = document.getElementById('sidebarBackdrop');
+        if (forceClose) {
+          sb.classList.remove('mobile-open');
+          bd.classList.remove('is-open');
+        } else {
+          sb.classList.toggle('mobile-open');
+          bd.classList.toggle('is-open');
+        }
+      }
+
+      function runInitialGsap() {
+        if (!window.gsap) return;
+        const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+        tl.from('#sidebar .nav-item, #sidebar .sidebar-subitem, #sidebar .workspace-switcher, #sidebar .ask-orven-card', {
+          x: -14,
+          opacity: 0,
+          duration: 0.42,
+          stagger: 0.03,
+          clearProps: 'transform,opacity',
+        })
+          .from('.gsap-header', { y: -10, opacity: 0, duration: 0.4, clearProps: 'transform,opacity' }, '-=0.35')
+          .from('.gsap-stage-card', { y: 18, opacity: 0, scale: 0.97, duration: 0.5, stagger: 0.07, clearProps: 'transform,opacity' }, '-=0.25')
+          .from('.gsap-donut-card', { y: 16, opacity: 0, duration: 0.5, clearProps: 'transform,opacity' }, '-=0.3')
+          .from('.gsap-criteria-row', { x: 14, opacity: 0, duration: 0.36, stagger: 0.04, clearProps: 'transform,opacity' }, '-=0.35')
+          .from('.gsap-fix-group', { y: 16, opacity: 0, duration: 0.45, stagger: 0.1, clearProps: 'transform,opacity' }, '-=0.25');
+
+        gsap.from('.led-tick', {
+          scaleY: 0.2,
+          opacity: 0,
+          duration: 0.25,
+          stagger: { amount: 0.65, from: 'start' },
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+        });
+
+        document.querySelectorAll('.stage-pct').forEach((el) => {
+          const target = Number(el.dataset.target || 0);
+          const obj = { val: 0 };
+          gsap.to(obj, {
+            val: target,
+            duration: 0.95,
+            ease: 'power2.out',
+            onUpdate: () => {
+              el.textContent = Math.round(obj.val) + '%';
+            },
+          });
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        applySavedTheme();
+        renderStageCards();
+        renderStageDetails(false);
+        initLightEffects();
+        runInitialGsap();
+
+        document.getElementById('collapseBtn').addEventListener('click', () => {
+          if (window.innerWidth <= 900) {
+            toggleMobileDrawer(true);
+          } else {
+            document.getElementById('sidebar').classList.toggle('collapsed');
+          }
+        });
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => toggleMobileDrawer(false));
+        document.getElementById('sidebarBackdrop').addEventListener('click', () => toggleMobileDrawer(true));
+
+        document.getElementById('themeToggleBtn').addEventListener('click', () => {
+          document.body.classList.toggle('theme-light');
+          localStorage.setItem('orven-theme', document.body.classList.contains('theme-light') ? 'light' : 'dark');
+        });
+
+        document.getElementById('fullscreenBtn').addEventListener('click', () => {
+          document.getElementById('stage').classList.toggle('is-fullscreen');
+        });
+        document.getElementById('openAskModal').addEventListener('click', () => openModal());
+        document.getElementById('closeAskModal').addEventListener('click', closeModal);
+        document.getElementById('askModal').addEventListener('click', (e) => {
+          if (e.target.id === 'askModal') closeModal();
+        });
+        document.getElementById('syncBtn').addEventListener('click', () => {
+          const t = document.getElementById('syncText');
+          t.textContent = 'syncing telemetry...';
+          setTimeout(() => {
+            t.textContent = 'synced just now';
+          }, 600);
+        });
+      });
+    </script>
+  </body>
+</html>
