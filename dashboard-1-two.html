@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orven — Dashboard 2 · Fundraising Readiness</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./orven-ui.css" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  </head>
+  <body>
+    <div class="ambient-light-orb" id="ambientOrb"></div>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <div class="orven-stage" id="stage">
+      <!-- Top Frame Bar -->
+      <div class="orven-stage-topbar">
+        <span>/FUNDRAISING READINESS</span>
+
+        <div class="stage-switch-pills">
+          <a href="./dashboard-1.html" class="stage-switch-pill">Dashboard 1 · Health</a>
+          <a href="./dashboard-2.html" class="stage-switch-pill active">Dashboard 2 · Fundraising</a>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 12px">
+          <button
+            type="button"
+            id="fullscreenBtn"
+            style="background:transparent;border:none;color:inherit;opacity:0.75;display:inline-flex;align-items:center;gap:5px;font-size:10.5px;cursor:pointer;"
+          >
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            Fullscreen
+          </button>
+          <span>10</span>
+        </div>
+      </div>
+
+      <!-- Main App Shell -->
+      <div class="orven-shell">
+        <!-- Mobile Top Bar -->
+        <div class="mobile-topbar">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <button type="button" class="icon-btn" id="mobileMenuBtn" aria-label="Open menu" style="width:32px;height:32px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+            </button>
+            <span style="font-weight:600;font-size:14px;">Orven</span>
+          </div>
+          <div class="stage-switch-pills">
+            <a href="./dashboard-1.html" class="stage-switch-pill">D1 · Health</a>
+            <a href="./dashboard-2.html" class="stage-switch-pill active">D2 · Fundraise</a>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="orven-sidebar" id="sidebar">
+          <div class="sidebar-brand-row">
+            <a href="./dashboard-1.html" class="brand-logo-wrap">
+              <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+                <path d="M9.5 6.5L14.5 9.4V15.2L9.5 18.1L4.5 15.2V9.4L9.5 6.5Z" stroke="#FFFFFF" stroke-width="2.1" stroke-linejoin="round" />
+                <path d="M18.5 9.9L23.5 12.8V18.6L18.5 21.5L13.5 18.6V12.8L18.5 9.9Z" stroke="#FFFFFF" stroke-width="2.1" stroke-linejoin="round" />
+              </svg>
+              <span class="brand-name hide-on-collapse">Orven</span>
+            </a>
+
+            <button type="button" class="collapse-btn" id="collapseBtn" title="Toggle sidebar">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m16 15-3-3 3-3"/></svg>
+            </button>
+          </div>
+
+          <!-- Workspace Switcher -->
+          <div class="workspace-switcher">
+            <div class="workspace-btn">
+              <span class="workspace-avatar">N</span>
+              <div class="workspace-meta hide-on-collapse">
+                <div class="workspace-title">NexusCorp</div>
+                <div class="workspace-sub">Founder view</div>
+              </div>
+              <svg class="hide-on-collapse" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6b727a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
+            </div>
+          </div>
+
+          <!-- Nav Links -->
+          <nav class="sidebar-nav">
+            <a href="./dashboard-1.html" class="nav-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+              <span class="hide-on-collapse">Dashboard</span>
+            </a>
+            <button type="button" class="nav-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="6" height="6" x="3" y="5" rx="1"/><path d="m3 17 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>
+              <span class="hide-on-collapse">Tasks</span>
+            </button>
+            <button type="button" class="nav-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+              <span class="hide-on-collapse">Weekly digest</span>
+            </button>
+            <button type="button" class="nav-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+              <span class="hide-on-collapse">Signals</span>
+            </button>
+            <button type="button" class="nav-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/></svg>
+              <span class="hide-on-collapse">Reports</span>
+              <span class="nav-chevron hide-on-collapse"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></span>
+            </button>
+            <button type="button" class="nav-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg>
+              <span class="hide-on-collapse">Product metrics</span>
+              <span class="nav-chevron hide-on-collapse"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></span>
+            </button>
+            <div>
+              <button type="button" class="nav-item" style="color:var(--text-primary);">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
+                <span class="hide-on-collapse">Growth planning</span>
+                <span class="nav-chevron hide-on-collapse" style="color:var(--text-secondary);"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></span>
+              </button>
+              <div class="sidebar-submenu hide-on-collapse">
+                <button type="button" class="sidebar-subitem">
+                  <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" x2="9" y1="3" y2="18"/><line x1="15" x2="15" y1="6" y2="21"/></svg>
+                  <span>Roadmap</span>
+                </button>
+                <button type="button" class="sidebar-subitem">
+                  <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                  <span>Scenarios</span>
+                </button>
+                <a href="./dashboard-2.html" class="sidebar-subitem active">
+                  <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"/><path d="M2 9v1c0 1.1.9 2 2 2h1"/></svg>
+                  <span>Fundraising</span>
+                </a>
+              </div>
+            </div>
+          </nav>
+
+          <!-- Ask Orven Promo Card -->
+          <div class="ask-orven-card hide-on-collapse">
+            <div class="sparkle-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+            </div>
+            <div class="ask-orven-title">Real-time answers</div>
+            <div class="ask-orven-desc">Understand what's happening — and what to do next</div>
+            <button type="button" class="metallic-btn ask-orven-cta" id="openAskModal">Ask Orven</button>
+          </div>
+
+          <!-- Profile Card -->
+          <div class="profile-card">
+            <span class="profile-avatar">A</span>
+            <div class="workspace-meta hide-on-collapse">
+              <div class="workspace-title">Alex Doe</div>
+              <div class="workspace-sub">Founder &amp; CEO</div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="orven-main">
+          <!-- Top Header -->
+          <header class="main-header gsap-header">
+            <div class="header-title-row">
+              <h1 class="header-title">Fundraising readiness</h1>
+              <span class="header-sep">·</span>
+              <span class="header-date">Thu, 26 Feb 2026</span>
+              <button type="button" class="sync-pill" id="syncBtn">
+                <span class="sync-dot"></span>
+                <span id="syncText">synced 3 min ago</span>
+              </button>
+            </div>
+
+            <div class="header-actions">
+              <button type="button" class="icon-btn" id="themeToggleBtn" title="Toggle Dark / Light Effect">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+              </button>
+              <button type="button" class="icon-btn" title="Security verified">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+              </button>
+              <button type="button" class="icon-btn" title="Notifications">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                <span style="position:absolute;top:7px;right:8px;width:6px;height:6px;border-radius:50%;background:#2ee56b;box-shadow:0 0 6px #2ee56b;"></span>
+              </button>
+              <button type="button" class="metallic-btn export-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                <span>Export</span>
+              </button>
+            </div>
+          </header>
+
+          <!-- Row 1: 4 Stage Cards -->
+          <section class="funding-stage-grid" id="stageGrid"></section>
+
+          <!-- Row 2: Donut + Criteria Table -->
+          <section class="readiness-grid">
+            <div class="glass-card gsap-donut-card" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px;text-align:center;">
+              <div style="position:relative;width:132px;height:132px;margin-bottom:18px;">
+                <svg width="132" height="132" viewBox="0 0 132 132" style="transform:rotate(-90deg);">
+                  <circle cx="66" cy="66" r="52" fill="none" stroke="#26292d" stroke-width="11"></circle>
+                  <circle
+                    id="donutArc"
+                    cx="66"
+                    cy="66"
+                    r="52"
+                    fill="none"
+                    stroke="#eeff18"
+                    stroke-width="11"
+                    stroke-linecap="round"
+                    stroke-dasharray="326.73"
+                    stroke-dashoffset="326.73"
+                  ></circle>
+                </svg>
+                <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+                  <span class="tabular-nums" id="donutPct" style="font-size:25px;font-weight:600;line-height:1.1;">61%</span>
+                  <span id="donutLabel" style="font-size:10.5px;color:var(--text-muted);margin-top:3px;">Series A ready</span>
+                </div>
+              </div>
+              <div id="criteriaMetText" style="font-size:12px;color:var(--text-muted);margin-bottom:5px;">5 of 8 criteria met</div>
+              <div id="estReadyText" style="font-size:12.5px;font-weight:500;">Est. ready: May 2026</div>
+            </div>
+
+            <div class="glass-card" id="criteriaList" style="padding:0;overflow:hidden;display:flex;flex-direction:column;justify-content:center;"></div>
+          </section>
+
+          <!-- Row 3: What to fix before the pitch -->
+          <section>
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+              <h2 style="font-size:15px;font-weight:500;letter-spacing:-0.015em;">What to fix before the pitch</h2>
+              <span style="font-size:11.5px;color:var(--text-muted);">· Orven-generated · Sorted by time to fix</span>
+            </div>
+            <div id="pitchFixContainer"></div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Ask Orven AI Modal -->
+    <div class="modal-backdrop" id="askModal">
+      <div class="modal-panel" id="askModalPanel">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:15px 18px;border-bottom:1px solid var(--border-subtle);background:radial-gradient(circle at 20% 0%,rgba(46,229,107,0.12),transparent 55%);">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="sparkle-badge" style="margin:0;width:28px;height:28px;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+            </div>
+            <div>
+              <div style="font-size:13.5px;font-weight:600;">Ask Orven AI</div>
+              <div style="font-size:11px;color:var(--text-muted);">Fundraising Readiness Copilot · NexusCorp</div>
+            </div>
+          </div>
+          <button type="button" class="icon-btn" id="closeAskModal" style="width:30px;height:30px;">✕</button>
+        </div>
+        <div id="askModalBody" style="padding:18px;font-size:12.5px;line-height:1.55;color:var(--text-secondary);">
+          NexusCorp is <strong style="color:var(--text-primary);">61% Series A ready</strong> (Est. May 2026). Freezing $8k/mo paid search compresses burn multiple from 1.9x to 1.5x in ~7 days while closing the $1.5M round extends runway to 18.0 months.
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const STAGES = [
+        {
+          id: 'seed',
+          name: 'Seed',
+          range: '$500K-$2M',
+          readiness: 82,
+          tone: 'green',
+          dotColor: '#2ee56b',
+          ringColor: '#2ee56b',
+          icon: 'chevron',
+          criteriaMet: '7 of 8 criteria met',
+          estReady: 'Est. ready: Mar 2026',
+          criteria: [
+            { name: 'MoM growth rate', val: '12.5%', target: 'Target > 8%', status: 'pass', meter: 92 },
+            { name: 'NRR', val: '105%', target: 'Target > 95%', status: 'pass', meter: 88 },
+            { name: 'Gross margin', val: '78%', target: 'Target > 65%', status: 'pass', meter: 94 },
+            { name: 'ARR', val: '$540K', target: 'Target > $250K', status: 'pass', meter: 96 },
+            { name: 'Logo churn', val: '5.2%', target: 'Target < 6%', status: 'pass', meter: 84 },
+            { name: 'LTV / CAC', val: '2.6x', target: 'Target > 2.5x', status: 'pass', meter: 80 },
+            { name: 'Burn multiple', val: '1.9x', target: 'Target < 2.0x', status: 'pass', meter: 78 },
+            { name: 'Runway', val: '8.2 mo', target: 'Target > 9 mo', status: 'warn', meter: 62 }
+          ],
+          failing: [],
+          warning: [
+            { id: 's-w1', title: 'Extend runway buffer above 9 months before Seed close', transition: '8.2 mo → 10.5 mo', meta: 'Gap: -0.8 mo · 14 days' }
+          ]
+        },
+        {
+          id: 'series-a',
+          name: 'Series A',
+          range: '$3M-$10M',
+          readiness: 61,
+          tone: 'amber',
+          dotColor: '#ece041',
+          ringColor: '#eeff18',
+          icon: 'chevron',
+          criteriaMet: '5 of 8 criteria met',
+          estReady: 'Est. ready: May 2026',
+          criteria: [
+            { name: 'MoM growth rate', val: '12.5%', target: 'Target > 10%', status: 'pass', meter: 90 },
+            { name: 'NRR', val: '105%', target: 'Target > 100%', status: 'pass', meter: 88 },
+            { name: 'Gross margin', val: '78%', target: 'Target > 70%', status: 'pass', meter: 92 },
+            { name: 'ARR', val: '$540K', target: 'Target > $500K', status: 'pass', meter: 88 },
+            { name: 'Logo churn', val: '5.2%', target: 'Target < 5%', status: 'warn', meter: 74 },
+            { name: 'LTV / CAC', val: '2.6x', target: 'Target > 3x', status: 'warn', meter: 70 },
+            { name: 'Burn multiple', val: '1.9x', target: 'Target < 1.5x%', status: 'fail', meter: 42 },
+            { name: 'Runway', val: '8.2 mo', target: 'Target > 12 mo', status: 'fail', meter: 38 }
+          ],
+          failing: [
+            { id: 'fa-1', title: 'Fix burn multiple - freeze paid search (-$8k/mo)', transition: '1.9x → 1.5x', meta: 'Gap: -0.4x · ~7 days' },
+            { id: 'fa-2', title: 'Fix runway - raise Series A ($1.5M target)', transition: '8.2 mo → 18 mo', meta: 'Gap: -9.8 mo · 4-7 month' }
+          ],
+          warning: [
+            { id: 'wa-1', title: 'Improve LTV/CAC - stop SMB, Enterprise outbound', transition: '2.6x → 3x+', meta: 'Gap: -0.4x · 30-60 days' },
+            { id: 'wa-2', title: 'Reduce Logo churn - rescue at-risk accounts, fix onboarding', transition: '4.2% → <3%', meta: 'Gap: +1.2pp · 45-90 days' }
+          ]
+        },
+        {
+          id: 'series-b',
+          name: 'Series B',
+          range: '$15M-$50M',
+          readiness: 24,
+          tone: 'red',
+          dotColor: '#e5484d',
+          ringColor: '#e5484d',
+          icon: 'plus',
+          criteriaMet: '2 of 8 criteria met',
+          estReady: 'Est. ready: Q2 2027',
+          criteria: [
+            { name: 'MoM growth rate', val: '12.5%', target: 'Target > 12%', status: 'pass', meter: 82 },
+            { name: 'NRR', val: '105%', target: 'Target > 115%', status: 'warn', meter: 66 },
+            { name: 'Gross margin', val: '78%', target: 'Target > 75%', status: 'pass', meter: 88 },
+            { name: 'ARR', val: '$540K', target: 'Target > $4.0M', status: 'fail', meter: 20 },
+            { name: 'Logo churn', val: '5.2%', target: 'Target < 2.5%', status: 'fail', meter: 32 },
+            { name: 'LTV / CAC', val: '2.6x', target: 'Target > 4x', status: 'fail', meter: 44 },
+            { name: 'Burn multiple', val: '1.9x', target: 'Target < 1.2x', status: 'fail', meter: 36 },
+            { name: 'Runway', val: '8.2 mo', target: 'Target > 18 mo', status: 'fail', meter: 28 }
+          ],
+          failing: [
+            { id: 'fb-1', title: 'Scale ARR base toward $4.0M+ institutional threshold', transition: '$540K → $4.0M', meta: 'Gap: -$3.46M · 12-15 month' },
+            { id: 'fb-2', title: 'Compress burn multiple below 1.2x via reserved infra', transition: '1.9x → 1.2x', meta: 'Gap: -0.7x · 60-90 days' }
+          ],
+          warning: [
+            { id: 'wb-1', title: 'Lift NRR above 115% with enterprise expansion tiers', transition: '105% → 115%+', meta: 'Gap: -10pp · 90 days' }
+          ]
+        },
+        {
+          id: 'series-c',
+          name: 'Series C',
+          range: '$50M+',
+          readiness: 8,
+          tone: 'red',
+          dotColor: '#e5484d',
+          ringColor: '#e5484d',
+          icon: 'plus',
+          criteriaMet: '1 of 8 criteria met',
+          estReady: 'Est. ready: 2028+',
+          criteria: [
+            { name: 'MoM growth rate', val: '12.5%', target: 'Target > 10%', status: 'pass', meter: 80 },
+            { name: 'NRR', val: '105%', target: 'Target > 125%', status: 'fail', meter: 42 },
+            { name: 'Gross margin', val: '78%', target: 'Target > 80%', status: 'warn', meter: 74 },
+            { name: 'ARR', val: '$540K', target: 'Target > $15M', status: 'fail', meter: 12 },
+            { name: 'Logo churn', val: '5.2%', target: 'Target < 1.5%', status: 'fail', meter: 22 },
+            { name: 'LTV / CAC', val: '2.6x', target: 'Target > 5x', status: 'fail', meter: 30 },
+            { name: 'Burn multiple', val: '1.9x', target: 'Target < 1.0x', status: 'fail', meter: 28 },
+            { name: 'Runway', val: '8.2 mo', target: 'Target > 24 mo', status: 'fail', meter: 20 }
+          ],
+          failing: [
+            { id: 'fc-1', title: 'Complete Series A & B milestones prior to late-stage prep', transition: '$540K → $15M ARR', meta: 'Gap: -$14.46M · 24+ month' }
+          ],
+          warning: [
+            { id: 'wc-1', title: 'Expand gross margin from 78% to 80%+ via inference batching', transition: '78% → 80%+', meta: 'Gap: -2pp · 45 days' }
+          ]
+        }
+      ];
+
+      let activeStageId = 'series-a';
+      const createdTasks = {};
+
+      function badgeIconHTML(status) {
+        if (status === 'pass') {
+          return `<span style="width:17px;height:17px;border-radius:50%;background:rgba(46,229,107,0.14);border:1px solid rgba(46,229,107,0.4);color:#2ee56b;display:inline-grid;place-items:center;flex-shrink:0;font-size:10px;font-weight:700;">✓</span>`;
+        }
+        if (status === 'warn') {
+          return `<span style="width:17px;height:17px;border-radius:5px;background:rgba(228,207,54,0.14);border:1px solid rgba(228,207,54,0.36);color:#d7bd1d;display:inline-grid;place-items:center;flex-shrink:0;font-size:10px;font-weight:700;">▲</span>`;
+        }
+        return `<span style="width:17px;height:17px;border-radius:50%;background:rgba(229,72,77,0.16);border:1px solid rgba(229,72,77,0.42);color:#eb565b;display:inline-grid;place-items:center;flex-shrink:0;font-size:10px;font-weight:700;">!</span>`;
+      }
+
+      function renderMeters() {
+        document.querySelectorAll('.led-meter').forEach((el) => {
+          const val = Number(el.dataset.meter || 50);
+          const segments = Number(el.dataset.segments || 22);
+          const tone = el.dataset.tone || 'green';
+          const activeCount = Math.round((val / 100) * segments);
+          const color = tone === 'green' ? '#2ee56b' : tone === 'amber' ? '#e4cf36' : '#e5484d';
+          el.innerHTML = '';
+          for (let i = 0; i < segments; i++) {
+            const span = document.createElement('span');
+            span.className = 'led-tick';
+            if (i < activeCount) {
+              span.style.backgroundColor = color;
+              if (i >= activeCount - 4) span.style.boxShadow = `0 0 6px ${color}88`;
+            }
+            el.appendChild(span);
+          }
+        });
+      }
+
+      function attachSpotlightHandlers() {
+        document.querySelectorAll('.glass-card, .funding-stage-card').forEach((card) => {
+          card.addEventListener('pointermove', (e) => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+            card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+          });
+        });
+      }
+
+      function renderStageCards() {
+        const grid = document.getElementById('stageGrid');
+        grid.innerHTML = STAGES.map((st) => `
+          <button type="button" data-stage="${st.id}" class="funding-stage-card gsap-stage-card tone-${st.tone} ${st.id === activeStageId ? 'is-selected' : ''}">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;gap:6px;">
+              <span style="font-size:12.5px;font-weight:500;color:var(--text-secondary);">${st.name}</span>
+              <span class="stage-range-pill tabular-nums">${st.range}</span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div style="display:flex;align-items:center;gap:9px;">
+                <span class="stage-dot" style="background:${st.dotColor};box-shadow:0 0 8px ${st.dotColor};"></span>
+                <span class="tabular-nums stage-pct" data-target="${st.readiness}" style="font-size:28px;font-weight:500;letter-spacing:-0.03em;color:var(--text-primary);">${st.readiness}%</span>
+              </div>
+              <span class="stage-circle-icon">${st.icon === 'plus' ? '+' : '⌄'}</span>
+            </div>
+          </button>
+        `).join('');
+
+        grid.querySelectorAll('.funding-stage-card').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeStageId = btn.dataset.stage;
+            renderStageCards();
+            renderStageDetails(true);
+            attachSpotlightHandlers();
+          });
+        });
+      }
+
+      function renderStageDetails(animate = false) {
+        const stage = STAGES.find((s) => s.id === activeStageId) || STAGES[1];
+        const circumference = 326.73;
+        const offset = circumference - (stage.readiness / 100) * circumference;
+
+        const arc = document.getElementById('donutArc');
+        arc.setAttribute('stroke', stage.ringColor);
+        arc.style.filter = `drop-shadow(0 0 8px ${stage.ringColor}66)`;
+
+        document.getElementById('donutLabel').textContent = `${stage.name} ready`;
+        document.getElementById('criteriaMetText').textContent = stage.criteriaMet;
+        document.getElementById('estReadyText').textContent = stage.estReady;
+
+        const list = document.getElementById('criteriaList');
+        list.innerHTML = stage.criteria.map((row) => {
+          const valColor = row.status === 'pass' ? '#20bd57' : row.status === 'warn' ? '#d4b217' : '#eb565b';
+          const meterTone = row.status === 'pass' ? 'green' : row.status === 'warn' ? 'amber' : 'red';
+          return `
+            <div class="criteria-row gsap-criteria-row">
+              <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                ${badgeIconHTML(row.status)}
+                <span style="font-size:12.5px;color:var(--text-primary);font-weight:450;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${row.name}</span>
+              </div>
+              <span class="tabular-nums" style="font-size:12.5px;font-weight:500;color:${valColor};text-align:right;">${row.val}</span>
+              <span class="tabular-nums" style="font-size:11.5px;color:var(--text-muted);">${row.target}</span>
+              <div style="display:flex;justify-content:flex-end;">
+                <div class="led-meter compact" data-meter="${row.meter}" data-segments="22" data-tone="${meterTone}"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const fixContainer = document.getElementById('pitchFixContainer');
+        const renderGroup = (title, items, tone) => {
+          if (!items.length) return '';
+          const color = tone === 'fail' ? '#eb565b' : '#d4b217';
+          return `
+            <div class="pitch-fix-group gsap-fix-group">
+              <div class="pitch-fix-group-header">${title}</div>
+              ${items.map((item) => `
+                <div class="pitch-fix-row">
+                  <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">
+                    ${badgeIconHTML(tone === 'fail' ? 'fail' : 'warn')}
+                    <span style="font-size:12.5px;font-weight:500;color:var(--text-primary);">${item.title}</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                    <div class="tabular-nums" style="font-size:11.5px;display:flex;align-items:center;gap:6px;">
+                      <span style="color:${color};font-weight:500;">${item.transition}</span>
+                      <span style="color:var(--text-muted);">· ${item.meta}</span>
+                    </div>
+                    <button type="button" class="create-task-btn ${createdTasks[item.id] ? 'is-added' : ''}" data-task-id="${item.id}">
+                      ${createdTasks[item.id] ? '✓ Added' : 'Create task'}
+                    </button>
+                    <button type="button" class="metallic-btn" data-ai-title="${item.title}" style="width:28px;height:28px;border-radius:7px;display:inline-grid;place-items:center;">✦</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        };
+
+        fixContainer.innerHTML =
+          renderGroup('Failing criteria - Actions required', stage.failing, 'fail') +
+          renderGroup('Warning criteria - Improve before pitch', stage.warning, 'warn');
+
+        fixContainer.querySelectorAll('.create-task-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            createdTasks[btn.dataset.taskId] = true;
+            btn.classList.add('is-added');
+            btn.textContent = '✓ Added';
+            if (window.gsap) {
+              gsap.fromTo(btn, { scale: 0.92 }, { scale: 1, duration: 0.25, ease: 'back.out(2)' });
+            }
+          });
+        });
+
+        fixContainer.querySelectorAll('[data-ai-title]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            openModal(`Recommended execution plan for "${btn.dataset.aiTitle}": prioritize immediate spend freeze and executive outreach to boost ${stage.name} readiness.`);
+          });
+        });
+
+        renderMeters();
+
+        if (window.gsap) {
+          gsap.fromTo(
+            arc,
+            { strokeDashoffset: circumference },
+            { strokeDashoffset: offset, duration: animate ? 0.85 : 1.1, ease: 'power3.out' }
+          );
+          const counter = { val: 0 };
+          const pctEl = document.getElementById('donutPct');
+          gsap.to(counter, {
+            val: stage.readiness,
+            duration: animate ? 0.7 : 1.0,
+            ease: 'power2.out',
+            onUpdate: () => {
+              pctEl.textContent = Math.round(counter.val) + '%';
+            },
+          });
+          if (animate) {
+            gsap.from('.gsap-criteria-row', { x: 10, opacity: 0, duration: 0.32, stagger: 0.03, clearProps: 'transform,opacity' });
+            gsap.from('.gsap-fix-group', { y: 12, opacity: 0, duration: 0.38, stagger: 0.08, clearProps: 'transform,opacity' });
+          }
+        } else {
+          arc.setAttribute('stroke-dashoffset', offset);
+          document.getElementById('donutPct').textContent = stage.readiness + '%';
+        }
+      }
+
+      function initLightEffects() {
+        const orb = document.getElementById('ambientOrb');
+        if (orb && window.gsap) {
+          window.addEventListener('pointermove', (e) => {
+            gsap.to(orb, {
+              x: e.clientX,
+              y: e.clientY,
+              duration: 0.75,
+              ease: 'power2.out',
+            });
+          });
+        }
+        attachSpotlightHandlers();
+      }
+
+      function applySavedTheme() {
+        if (localStorage.getItem('orven-theme') === 'light') {
+          document.body.classList.add('theme-light');
+        }
+      }
+
+      function openModal(customText) {
+        if (customText) {
+          document.getElementById('askModalBody').textContent = customText;
+        }
+        const modal = document.getElementById('askModal');
+        const panel = document.getElementById('askModalPanel');
+        modal.classList.add('is-open');
+        if (window.gsap) {
+          gsap.fromTo(panel, { y: 16, scale: 0.96, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.28, ease: 'power3.out' });
+        }
+      }
+
+      function closeModal() {
+        document.getElementById('askModal').classList.remove('is-open');
+      }
+
+      function toggleMobileDrawer(forceClose = false) {
+        const sb = document.getElementById('sidebar');
+        const bd = document.getElementById('sidebarBackdrop');
+        if (forceClose) {
+          sb.classList.remove('mobile-open');
+          bd.classList.remove('is-open');
+        } else {
+          sb.classList.toggle('mobile-open');
+          bd.classList.toggle('is-open');
+        }
+      }
+
+      function runInitialGsap() {
+        if (!window.gsap) return;
+        const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+        tl.from('#sidebar .nav-item, #sidebar .sidebar-subitem, #sidebar .workspace-switcher, #sidebar .ask-orven-card', {
+          x: -14,
+          opacity: 0,
+          duration: 0.42,
+          stagger: 0.03,
+          clearProps: 'transform,opacity',
+        })
+          .from('.gsap-header', { y: -10, opacity: 0, duration: 0.4, clearProps: 'transform,opacity' }, '-=0.35')
+          .from('.gsap-stage-card', { y: 18, opacity: 0, scale: 0.97, duration: 0.5, stagger: 0.07, clearProps: 'transform,opacity' }, '-=0.25')
+          .from('.gsap-donut-card', { y: 16, opacity: 0, duration: 0.5, clearProps: 'transform,opacity' }, '-=0.3')
+          .from('.gsap-criteria-row', { x: 14, opacity: 0, duration: 0.36, stagger: 0.04, clearProps: 'transform,opacity' }, '-=0.35')
+          .from('.gsap-fix-group', { y: 16, opacity: 0, duration: 0.45, stagger: 0.1, clearProps: 'transform,opacity' }, '-=0.25');
+
+        gsap.from('.led-tick', {
+          scaleY: 0.2,
+          opacity: 0,
+          duration: 0.25,
+          stagger: { amount: 0.65, from: 'start' },
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+        });
+
+        document.querySelectorAll('.stage-pct').forEach((el) => {
+          const target = Number(el.dataset.target || 0);
+          const obj = { val: 0 };
+          gsap.to(obj, {
+            val: target,
+            duration: 0.95,
+            ease: 'power2.out',
+            onUpdate: () => {
+              el.textContent = Math.round(obj.val) + '%';
+            },
+          });
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        applySavedTheme();
+        renderStageCards();
+        renderStageDetails(false);
+        initLightEffects();
+        runInitialGsap();
+
+        document.getElementById('collapseBtn').addEventListener('click', () => {
+          if (window.innerWidth <= 900) {
+            toggleMobileDrawer(true);
+          } else {
+            document.getElementById('sidebar').classList.toggle('collapsed');
+          }
+        });
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => toggleMobileDrawer(false));
+        document.getElementById('sidebarBackdrop').addEventListener('click', () => toggleMobileDrawer(true));
+
+        document.getElementById('themeToggleBtn').addEventListener('click', () => {
+          document.body.classList.toggle('theme-light');
+          localStorage.setItem('orven-theme', document.body.classList.contains('theme-light') ? 'light' : 'dark');
+        });
+
+        document.getElementById('fullscreenBtn').addEventListener('click', () => {
+          document.getElementById('stage').classList.toggle('is-fullscreen');
+        });
+        document.getElementById('openAskModal').addEventListener('click', () => openModal());
+        document.getElementById('closeAskModal').addEventListener('click', closeModal);
+        document.getElementById('askModal').addEventListener('click', (e) => {
+          if (e.target.id === 'askModal') closeModal();
+        });
+        document.getElementById('syncBtn').addEventListener('click', () => {
+          const t = document.getElementById('syncText');
+          t.textContent = 'syncing telemetry...';
+          setTimeout(() => {
+            t.textContent = 'synced just now';
+          }, 600);
+        });
+      });
+    </script>
+  </body>
+</html>
