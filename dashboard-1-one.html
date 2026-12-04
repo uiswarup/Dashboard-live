@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orven — Dashboard 1 · Company Health Overview</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./orven-ui.css" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  </head>
+  <body>
+    <div class="orven-stage" id="stage">
+      <!-- Top Frame Bar -->
+      <div class="orven-stage-topbar">
+        <span>/DASHBOARD</span>
+
+        <div class="stage-switch-pills">
+          <a href="./dashboard-1.html" class="stage-switch-pill active">Dashboard 1 · Health</a>
+          <a href="./dashboard-2.html" class="stage-switch-pill">Dashboard 2 · Fundraising</a>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 12px">
+          <button
+            type="button"
+            id="fullscreenBtn"
+            style="background:transparent;border:none;color:#8f98a1;display:inline-flex;align-items:center;gap:5px;font-size:10.5px;cursor:pointer;"
+          >
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            Fullscreen
+          </button>
+          <span>04</span>
+        </div>
+      </div>
+
+      <!-- Main App Shell -->
+      <div class="orven-shell">
+        <!-- Sidebar -->
+        <aside class="orven-sidebar" id="sidebar">
+          <div class="sidebar-brand-row">
+            <a href="./dashboard-1.html" class="brand-logo-wrap">
+              <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+                <path d="M9.5 6.5L14.5 9.4V15.2L9.5 18.1L4.5 15.2V9.4L9.5 6.5Z" stroke="#FFFFFF" stroke-width="2.1" stroke-linejoin="round" />
+                <path d="M18.5 9.9L23.5 12.8V18.6L18.5 21.5L13.5 18.6V12.8L18.5 9.9Z" stroke="#FFFFFF" stroke-width="2.1" stroke-linejoin="round" />
+              </svg>
+              <span class="brand-name hide-on-collapse">Orven</span>
+            </a>
+
+            <button type="button" class="collapse-btn" id="collapseBtn" title="Toggle sidebar">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m16 15-3-3 3-3"/></svg>
+            </button>
+          </div>
+
+          <!-- Workspace Switcher -->
+          <div class="workspace-switcher">
+            <div class="workspace-btn">
+              <span class="workspace-avatar">N</span>
+              <div class="workspace-meta hide-on-collapse">
+                <div class="workspace-title">NexusCorp</div>
+                <div class="workspace-sub">Founder view</div>
+              </div>
+              <svg class="hide-on-collapse" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6b727a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
+            </div>
+          </div>
+
+          <!-- Nav Links -->
+          <nav class="sidebar-nav">
+            <a href="./dashboard-1.html" class="nav-item active">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+              <span class="hide-on-collapse">Dashboard</span>
+            </a>
+            <button type="button" class="nav-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="6" height="6" x="3" y="5" rx="1"/><path d="m3 17 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>
+              <span class="hide-on-collapse">Tasks</span>
+            </button>
+            <button type="button" class="nav-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+              <span class="hide-on-collapse">Weekly digest</span>
+            </button>
+            <button type="button" class="nav-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+              <span class="hide-on-collapse">Signals</span>
+            </button>
+            <button type="button" class="nav-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/></svg>
+              <span class="hide-on-collapse">Reports</span>
+              <span class="nav-chevron hide-on-collapse"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></span>
+            </button>
+            <button type="button" class="nav-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg>
+              <span class="hide-on-collapse">Product metrics</span>
+              <span class="nav-chevron hide-on-collapse"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></span>
+            </button>
+            <a href="./dashboard-2.html" class="nav-item" title="Open Dashboard 2: Fundraising Readiness">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
+              <span class="hide-on-collapse">Growth planning</span>
+              <span class="nav-chevron hide-on-collapse"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></span>
+            </a>
+          </nav>
+
+          <!-- Ask Orven Promo Card -->
+          <div class="ask-orven-card hide-on-collapse">
+            <div class="sparkle-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+            </div>
+            <div class="ask-orven-title">Real-time answers</div>
+            <div class="ask-orven-desc">Understand what's happening — and what to do next</div>
+            <button type="button" class="metallic-btn ask-orven-cta" id="openAskModal">Ask Orven</button>
+          </div>
+
+          <!-- Profile Card -->
+          <div class="profile-card">
+            <span class="profile-avatar">A</span>
+            <div class="workspace-meta hide-on-collapse">
+              <div class="workspace-title">Alex Doe</div>
+              <div class="workspace-sub">Founder &amp; CEO</div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="orven-main">
+          <!-- Top Header -->
+          <header class="main-header gsap-header">
+            <div class="header-title-row">
+              <h1 class="header-title">Company health overview</h1>
+              <span class="header-sep">·</span>
+              <span class="header-date">Thu, 26 Feb 2026</span>
+              <button type="button" class="sync-pill" id="syncBtn">
+                <span class="sync-dot"></span>
+                <span id="syncText">synced 3 min ago</span>
+              </button>
+            </div>
+
+            <div class="header-actions">
+              <button type="button" class="icon-btn" title="Security verified">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+              </button>
+              <button type="button" class="icon-btn" title="Notifications">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                <span style="position:absolute;top:7px;right:8px;width:6px;height:6px;border-radius:50%;background:#2ee56b;box-shadow:0 0 6px #2ee56b;"></span>
+              </button>
+              <button type="button" class="metallic-btn export-btn" id="exportBtn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                <span>Export</span>
+              </button>
+            </div>
+          </header>
+
+          <!-- Row 1: 5 KPI Cards -->
+          <section class="kpi-grid">
+            <!-- Health Score -->
+            <div class="glass-card health-card gsap-kpi">
+              <div class="kpi-header" style="margin-bottom:14px;">
+                <span class="kpi-label">Company health score</span>
+                <span class="info-trigger">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                </span>
+              </div>
+
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px;">
+                <span class="kpi-value-lg tabular-nums" data-count="85">85</span>
+                <div class="delta-row tabular-nums">
+                  <span class="delta-icon-box positive">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                  </span>
+                  <span class="delta-val positive">+3 pts</span>
+                  <span class="delta-period">vs last 30d</span>
+                </div>
+              </div>
+
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                <div class="led-meter" data-meter="85" data-segments="26" data-tone="gradient"></div>
+                <span class="status-pill good">Good</span>
+              </div>
+            </div>
+
+            <!-- NRR -->
+            <div class="glass-card kpi-card-secondary gsap-kpi">
+              <div class="kpi-header" style="margin-bottom:18px;">
+                <span class="kpi-label">NRR</span>
+                <span class="info-trigger"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span>
+              </div>
+              <div>
+                <div class="kpi-value-md tabular-nums">105%</div>
+                <div class="delta-row tabular-nums">
+                  <span class="delta-icon-box negative"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><path d="m7 7 10 10"/><path d="M17 7v10H7"/></svg></span>
+                  <span class="delta-val negative">-5%</span>
+                  <span class="delta-period">vs last 30d</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- MoM growth -->
+            <div class="glass-card kpi-card-secondary gsap-kpi">
+              <div class="kpi-header" style="margin-bottom:18px;">
+                <span class="kpi-label">MoM growth</span>
+                <span class="info-trigger"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span>
+              </div>
+              <div>
+                <div class="kpi-value-md tabular-nums">+12.5%</div>
+                <div class="delta-row tabular-nums">
+                  <span class="delta-icon-box positive"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+                  <span class="delta-val positive">+3.6%</span>
+                  <span class="delta-period">vs last 30d</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- LTV/CAC -->
+            <div class="glass-card kpi-card-secondary gsap-kpi">
+              <div class="kpi-header" style="margin-bottom:18px;">
+                <span class="kpi-label">LTV/CAC</span>
+                <span class="info-trigger"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span>
+              </div>
+              <div>
+                <div class="kpi-value-md tabular-nums">2.6x</div>
+                <div class="delta-row tabular-nums">
+                  <span class="delta-icon-box negative"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><path d="m7 7 10 10"/><path d="M17 7v10H7"/></svg></span>
+                  <span class="delta-val negative">-0.8</span>
+                  <span class="delta-period">vs last 30d</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Churn rate -->
+            <div class="glass-card kpi-card-secondary gsap-kpi">
+              <div class="kpi-header" style="margin-bottom:18px;">
+                <span class="kpi-label">Churn rate</span>
+                <span class="info-trigger"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span>
+              </div>
+              <div>
+                <div class="kpi-value-md tabular-nums">2.1%</div>
+                <div class="delta-row tabular-nums">
+                  <span class="delta-icon-box positive"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+                  <span class="delta-val positive">-0.6%</span>
+                  <span class="delta-period">vs last 30d</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Row 2: MRR Chart + Runway Card -->
+          <section class="charts-grid">
+            <!-- MRR Card -->
+            <div class="glass-card gsap-mid" style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <div class="kpi-header" style="margin-bottom:10px;">
+                  <span class="kpi-label">MRR - Monthly recurring revenue</span>
+                  <span class="info-trigger"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span>
+                </div>
+
+                <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:24px;">
+                  <span class="tabular-nums" id="mrrTotal" style="font-size:28px;font-weight:600;letter-spacing:-0.03em;color:#ffffff;">$50,765</span>
+                  <div class="delta-row tabular-nums">
+                    <span class="delta-icon-box positive"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+                    <span class="delta-val positive">+$1,800</span>
+                    <span class="delta-period">vs last 30d</span>
+                    <span class="delta-period">·</span>
+                    <span class="delta-val positive">+0.6% MoM</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mrr-chart-wrap">
+                <div class="mrr-y-axis tabular-nums">
+                  <span>$50k+</span>
+                  <span>$25k</span>
+                  <span>$15k</span>
+                  <span>$5k</span>
+                  <span>0</span>
+                </div>
+                <div class="mrr-bars-grid" id="mrrBarsGrid"></div>
+              </div>
+            </div>
+
+            <!-- Runway Card -->
+            <div class="glass-card gsap-mid" style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <div class="kpi-header" style="margin-bottom:12px;">
+                  <span class="kpi-label">Runway - Cash remaining</span>
+                  <span class="info-trigger"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span>
+                </div>
+
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px;">
+                  <span class="tabular-nums" id="runwayNum" style="font-size:28px;font-weight:600;letter-spacing:-0.03em;color:#ffffff;">8.2mo</span>
+                  <span class="status-pill normal">Normal</span>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;">
+                  <div>
+                    <div style="font-size:11px;color:#6b737c;margin-bottom:4px;">Burn</div>
+                    <div class="tabular-nums" style="font-size:16.5px;font-weight:500;color:#f3f5f7;">$38,400/mo</div>
+                  </div>
+                  <div>
+                    <div style="font-size:11px;color:#6b737c;margin-bottom:4px;">Cash</div>
+                    <div class="tabular-nums" style="font-size:16.5px;font-weight:500;color:#f3f5f7;">$314,500</div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:7px;">
+                <div style="display:flex;align-items:center;gap:8px;font-size:11px;color:#8f98a1;">
+                  <span style="width:7px;height:7px;border-radius:2px;background:#e5484d;box-shadow:0 0 6px rgba(229,72,77,0.45);"></span>
+                  <span>&lt;6 months · Critical</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;font-size:11px;color:#8f98a1;">
+                  <span style="width:7px;height:7px;border-radius:2px;background:#e2b93b;box-shadow:0 0 6px rgba(226,185,59,0.4);"></span>
+                  <span>6-12 months · Normal</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;font-size:11px;color:#8f98a1;">
+                  <span style="width:7px;height:7px;border-radius:2px;background:#2ee56b;box-shadow:0 0 6px rgba(46,229,107,0.5);"></span>
+                  <span>&gt;12 month · Healthy</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Row 3: AI Signals -->
+          <section class="gsap-signals-wrap">
+            <div class="signals-section-header">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <h2 style="font-size:15px;font-weight:500;color:#f3f5f7;letter-spacing:-0.015em;">AI signals</h2>
+                <span style="font-size:12px;color:#6b737c;">· 5 active</span>
+              </div>
+              <a href="./dashboard-2.html" style="font-size:12px;font-weight:500;color:#d4dbe2;display:inline-flex;align-items:center;gap:4px;">
+                <span>View all</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+              </a>
+            </div>
+
+            <div class="signals-table-card">
+              <div class="signals-table-wrap">
+                <table class="signals-table">
+                  <thead>
+                    <tr>
+                      <th style="width:28%;">Risk area</th>
+                      <th style="width:20%;">Date &amp; Time ⇅</th>
+                      <th style="width:13%;">Impact ⇅</th>
+                      <th style="width:15%;">Module ⇅</th>
+                      <th style="width:19%;">Confidence ⇅</th>
+                      <th style="width:5%;"></th>
+                    </tr>
+                  </thead>
+                  <tbody id="signalsBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Ask Orven AI Modal -->
+    <div class="modal-backdrop" id="askModal">
+      <div class="modal-panel" id="askModalPanel">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:15px 18px;border-bottom:1px solid rgba(255,255,255,0.08);background:radial-gradient(circle at 20% 0%,rgba(46,229,107,0.12),transparent 55%);">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="sparkle-badge" style="margin:0;width:28px;height:28px;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+            </div>
+            <div>
+              <div style="font-size:13.5px;font-weight:600;">Ask Orven AI</div>
+              <div style="font-size:11px;color:#7e868e;">Real-time telemetry copilot · NexusCorp</div>
+            </div>
+          </div>
+          <button type="button" class="icon-btn" id="closeAskModal" style="width:30px;height:30px;">✕</button>
+        </div>
+        <div style="padding:18px;font-size:12.5px;line-height:1.55;color:#dce2e8;">
+          Orven Telemetry Intelligence online for <strong>NexusCorp</strong>. Health Score is <strong>85 (Good)</strong> with <strong>5 active signals</strong>. Prioritizing <em>Burn acceleration (94% confidence)</em> and <em>Pre-Churn accounts ×3 ($4,200 MRR)</em> preserves 105%+ NRR and extends runway.
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const MRR_DATA = [
+        { month: 'Jan', value: 21.4, label: '$21.4k' },
+        { month: 'Feb', value: 28.1, label: '$28.1k' },
+        { month: 'Mar', value: 36.8, label: '$36.8k' },
+        { month: 'Apr', value: 21.9, label: '$21.9k' },
+        { month: 'May', value: 30.2, label: '$30.2k' },
+        { month: 'Jun', value: 16.4, label: '$16.4k' },
+        { month: 'Jul', value: 38.2, label: '$38.2k' },
+        { month: 'Aug', value: 29.8, label: '$29.8k' },
+        { month: 'Sep', value: 16.8, label: '$16.8k' },
+        { month: 'Oct', value: 22.6, label: '$22.6k' },
+        { month: 'Nov', value: 30.5, label: '$30.5k' },
+        { month: 'Dec', value: 36.9, label: '$36.9k' }
+      ];
+
+      const SIGNALS = [
+        { title: 'Expansion MRR decline', sub: 'Revenue · MoM -34%', date: 'May 5 at 10:00', impact: 'High', module: 'Revenue', icon: '$', confidence: 87 },
+        { title: 'Burn acceleration', sub: 'Financial · runway compress.', date: 'May 5 at 10:00', impact: 'High', module: 'Financial', icon: '▭', confidence: 94 },
+        { title: 'Pre-Churn accounts ×3', sub: 'Retention · $4,200 MRR', date: 'May 5 at 10:00', impact: 'High', module: 'Retention', icon: '◷', confidence: 81 },
+        { title: 'CAC efficiency drop', sub: 'Unit Econ. · paid search', date: 'May 5 at 10:00', impact: 'Medium', module: 'Unit econ.', icon: '↗', confidence: 76 },
+        { title: 'Activation rate decline', sub: 'Product · 52% → 43%', date: 'May 5 at 10:00', impact: 'Medium', module: 'Product', icon: '▢', confidence: 68 }
+      ];
+
+      let activeMonth = 'Jul';
+
+      function getSegmentColor(idx, segments, tone) {
+        if (tone === 'green') return '#2ee56b';
+        if (tone === 'amber') return '#e4cf36';
+        if (tone === 'red') return '#e5484d';
+        const ratio = idx / Math.max(1, segments - 1);
+        if (ratio < 0.28) return '#ea5a2b';
+        if (ratio < 0.56) return '#e5b832';
+        return '#2ee56b';
+      }
+
+      function renderMeters() {
+        document.querySelectorAll('.led-meter').forEach((el) => {
+          const val = Number(el.dataset.meter || 85);
+          const segments = Number(el.dataset.segments || 26);
+          const tone = el.dataset.tone || 'gradient';
+          const activeCount = Math.round((val / 100) * segments);
+          el.innerHTML = '';
+          for (let i = 0; i < segments; i++) {
+            const span = document.createElement('span');
+            span.className = 'led-tick';
+            if (i < activeCount) {
+              const c = getSegmentColor(i, segments, tone);
+              span.style.backgroundColor = c;
+              if (i >= activeCount - 4) span.style.boxShadow = `0 0 6px ${c}88`;
+            }
+            el.appendChild(span);
+          }
+        });
+      }
+
+      function renderMrrBars(animatePop = false) {
+        const grid = document.getElementById('mrrBarsGrid');
+        grid.innerHTML = '';
+        MRR_DATA.forEach((item) => {
+          const isActive = item.month === activeMonth;
+          const heightPct = Math.max(24, Math.min(96, (item.value / 50) * 100));
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `mrr-bar-col ${isActive ? 'is-active' : ''}`;
+          btn.innerHTML = `
+            <div class="mrr-bar-track">
+              <div class="gsap-bar ${isActive ? 'mrr-bar-active' : 'mrr-bar-hatched'}" style="height:${heightPct}%">
+                ${isActive ? `<div class="bar-tooltip-pill tabular-nums">${item.label}</div>` : ''}
+                <span class="bar-node-dot"></span>
+              </div>
+            </div>
+            <span class="mrr-month-label">${item.month}</span>
+          `;
+          btn.addEventListener('click', () => {
+            if (activeMonth !== item.month) {
+              activeMonth = item.month;
+              renderMrrBars(true);
+            }
+          });
+          grid.appendChild(btn);
+        });
+
+        if (animatePop && window.gsap) {
+          const pill = grid.querySelector('.bar-tooltip-pill');
+          const activeBar = grid.querySelector('.mrr-bar-active');
+          if (pill) {
+            gsap.fromTo(pill, { scale: 0.7, y: 6, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 0.35, ease: 'back.out(1.8)' });
+          }
+          if (activeBar) {
+            gsap.fromTo(activeBar, { scaleY: 0.94, transformOrigin: 'bottom center' }, { scaleY: 1, duration: 0.3, ease: 'power2.out' });
+          }
+        }
+      }
+
+      function renderSignals() {
+        const tbody = document.getElementById('signalsBody');
+        tbody.innerHTML = SIGNALS.map((sig) => `
+          <tr class="gsap-signal-row">
+            <td>
+              <div style="font-weight:500;color:#f0f3f6;font-size:12.5px;">${sig.title}</div>
+              <div style="font-size:11px;color:#6b737c;margin-top:2px;">${sig.sub}</div>
+            </td>
+            <td>
+              <div style="display:inline-flex;align-items:center;gap:7px;color:#b7bfc7;font-size:12px;">
+                <span style="color:#747c85;">◷</span>
+                <span>${sig.date}</span>
+              </div>
+            </td>
+            <td>
+              <span class="status-pill ${sig.impact === 'High' ? 'high' : 'medium'}">${sig.impact}</span>
+            </td>
+            <td>
+              <div style="display:inline-flex;align-items:center;gap:7px;color:#c8cfd6;font-size:12px;">
+                <span style="color:#8e97a0;font-size:11px;">${sig.icon}</span>
+                <span>${sig.module}</span>
+              </div>
+            </td>
+            <td>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div class="led-meter compact" data-meter="${sig.confidence}" data-segments="20" data-tone="gradient"></div>
+                <span class="tabular-nums" style="font-size:11.5px;color:#cfd5dc;min-width:30px;">${sig.confidence}%</span>
+              </div>
+            </td>
+            <td style="text-align:right;">
+              <button type="button" class="metallic-btn signal-plus-btn" onclick="openModal()" title="Inspect signal">+</button>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      function openModal() {
+        const modal = document.getElementById('askModal');
+        const panel = document.getElementById('askModalPanel');
+        modal.classList.add('is-open');
+        if (window.gsap) {
+          gsap.fromTo(panel, { y: 16, scale: 0.96, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.28, ease: 'power3.out' });
+        }
+      }
+
+      function closeModal() {
+        document.getElementById('askModal').classList.remove('is-open');
+      }
+
+      function runGsapEntrance() {
+        if (!window.gsap) return;
+        const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+        tl.from('#sidebar .nav-item, #sidebar .workspace-switcher, #sidebar .ask-orven-card', {
+          x: -14,
+          opacity: 0,
+          duration: 0.45,
+          stagger: 0.035,
+          clearProps: 'transform,opacity',
+        })
+          .from('.gsap-header', { y: -10, opacity: 0, duration: 0.4, clearProps: 'transform,opacity' }, '-=0.35')
+          .from('.gsap-kpi', { y: 18, opacity: 0, scale: 0.98, duration: 0.5, stagger: 0.06, clearProps: 'transform,opacity' }, '-=0.25')
+          .from('.gsap-mid', { y: 18, opacity: 0, duration: 0.55, stagger: 0.1, clearProps: 'transform,opacity' }, '-=0.3')
+          .from('.gsap-bar', { scaleY: 0, transformOrigin: 'bottom center', duration: 0.65, stagger: 0.035, ease: 'power2.out', clearProps: 'transform' }, '-=0.35')
+          .from('.bar-tooltip-pill', { scale: 0.6, opacity: 0, duration: 0.35, ease: 'back.out(1.8)', clearProps: 'transform,opacity' }, '-=0.2')
+          .from('.gsap-signal-row', { y: 12, opacity: 0, duration: 0.4, stagger: 0.055, clearProps: 'transform,opacity' }, '-=0.35');
+
+        gsap.from('.led-tick', {
+          scaleY: 0.2,
+          opacity: 0,
+          duration: 0.28,
+          stagger: { amount: 0.6, from: 'start' },
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+        });
+
+        const healthCounter = { val: 0 };
+        const healthEl = document.querySelector('[data-count="85"]');
+        gsap.to(healthCounter, {
+          val: 85,
+          duration: 1.0,
+          ease: 'power2.out',
+          onUpdate: () => {
+            if (healthEl) healthEl.textContent = Math.round(healthCounter.val);
+          },
+        });
+
+        const mrrCounter = { val: 42000 };
+        const mrrEl = document.getElementById('mrrTotal');
+        gsap.to(mrrCounter, {
+          val: 50765,
+          duration: 1.1,
+          ease: 'power2.out',
+          onUpdate: () => {
+            if (mrrEl) mrrEl.textContent = '$' + Math.round(mrrCounter.val).toLocaleString();
+          },
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        renderMrrBars(false);
+        renderSignals();
+        renderMeters();
+        runGsapEntrance();
+
+        document.getElementById('collapseBtn').addEventListener('click', () => {
+          document.getElementById('sidebar').classList.toggle('collapsed');
+        });
+        document.getElementById('fullscreenBtn').addEventListener('click', () => {
+          document.getElementById('stage').classList.toggle('is-fullscreen');
+        });
+        document.getElementById('openAskModal').addEventListener('click', openModal);
+        document.getElementById('closeAskModal').addEventListener('click', closeModal);
+        document.getElementById('askModal').addEventListener('click', (e) => {
+          if (e.target.id === 'askModal') closeModal();
+        });
+        document.getElementById('syncBtn').addEventListener('click', () => {
+          const t = document.getElementById('syncText');
+          t.textContent = 'syncing telemetry...';
+          setTimeout(() => {
+            t.textContent = 'synced just now';
+          }, 600);
+        });
+      });
+    </script>
+  </body>
+</html>
